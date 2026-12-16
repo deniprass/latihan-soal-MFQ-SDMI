@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>CBT MFQ OMBN 2026 – SD/MI</title>
+<meta name="claude:search" content="Simulasi ujian berbasis komputer (CBT) babak penyisihan MFQ OMBN 2026 jenjang SD/MI: lima belas paket soal (paket 4 sampai 15 tingkat sulit, termasuk soal pernyataan dan alasan, soal yang bukan, dan soal kasus), masing-masing 30 soal pilihan ganda Al-Qur’an, Al-Hadits, Aqidah, Akhlaq, dan Tarikh dengan timer, penilaian otomatis, dan tinjauan jawaban. Mirip tryout online lomba agama atau olimpiade Muhammadiyah.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8f1;--sf:#fff;--ink:#14231a;--mut:#5b6b60;--ln:#d9e2d3;--gr:#0f5132;--gr2:#e3f1e8;--au:#f2b705;--rd:#b3261e;--on:#fff;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a14;--sf:#17261d;--ink:#e8f1ea;--mut:#9db0a3;--ln:#2b4034;--gr:#6fcf97;--gr2:#1d3a2a;--rd:#ff8a80;--on:#0f1a14}}
+:root[data-theme="dark"]{--bg:#0f1a14;--sf:#17261d;--ink:#e8f1ea;--mut:#9db0a3;--ln:#2b4034;--gr:#6fcf97;--gr2:#1d3a2a;--rd:#ff8a80;--on:#0f1a14}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Nunito,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--gr);z-index:30}
+[hidden]{display:none!important}
+main{max-width:720px;margin:0 auto;padding:0 16px 40px}
+h1,h2,.tm,.big{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.2;margin:0}
+.hero{background:var(--gr);color:var(--on);margin:0 -16px;padding:32px 20px 26px}
+.hero h1{font-size:2.1rem}.hero p{margin:6px 0 0;opacity:.9}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:20px;margin-top:16px}
+label{display:block;font-weight:700;margin-top:12px}
+input,select{width:100%;padding:12px;margin-top:4px;border:2px solid var(--ln);border-radius:10px;background:var(--sf);color:var(--ink);font:inherit}
+ul{padding-left:20px;margin:8px 0}li{margin:4px 0}
+.err{color:var(--rd);font-weight:700;min-height:1.5em;margin:8px 0 0}
+.btn{font:800 1rem Nunito,sans-serif;padding:12px 20px;border-radius:12px;border:2px solid var(--gr);background:var(--gr);color:var(--on);cursor:pointer}
+.ghost{background:transparent;color:var(--gr)}
+.gold{border-color:var(--au);background:var(--au);color:#14231a}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--au);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:31;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--gr);color:var(--on);margin:0 -16px;padding:10px 16px}
+.chip{margin-left:10px;font-size:.8rem;border:1px solid currentColor;border-radius:999px;padding:1px 10px}
+.tm{background:var(--au);color:#14231a;font-size:1.4rem;padding:0 14px;border-radius:999px;font-variant-numeric:tabular-nums}
+.tm.lo{background:var(--rd);color:#fff}
+.q{font-size:1.15rem;font-weight:700;margin:0 0 6px}
+.ar{font-family:Amiri,"Traditional Arabic",serif;font-size:1.5em;line-height:2;display:inline-block;font-weight:400}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;margin-top:10px;background:var(--sf);border:2px solid var(--ln);border-radius:12px;font:inherit;color:inherit;cursor:pointer}
+.opt i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:var(--gr2);color:var(--gr)}
+.opt.on{border-color:var(--gr);background:var(--gr2)}.opt.on i{background:var(--gr);color:var(--on)}
+.row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.row .grow{flex:1}
+.nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;margin-top:12px}
+.nav button{height:44px;border-radius:10px;border:2px solid var(--ln);background:var(--sf);color:var(--ink);font:700 .95rem Nunito,sans-serif;cursor:pointer}
+.nav .d{background:var(--gr);border-color:var(--gr);color:var(--on)}.nav .f{background:var(--au);border-color:var(--au);color:#14231a}.nav .c{box-shadow:0 0 0 3px var(--ink)}
+.lg{font-size:.85rem;color:var(--mut);margin:10px 0 0}
+.big{font-size:4.5rem;color:var(--gr)}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-top:12px}
+.st div{background:var(--gr2);border-radius:12px;padding:10px}.st b{display:block;font-size:1.5rem}
+.bar{display:grid;grid-template-columns:96px 1fr 44px;gap:10px;align-items:center;margin:8px 0}
+.bar div{height:12px;background:var(--gr2);border-radius:6px;overflow:hidden}.bar u{display:block;height:100%;background:var(--gr)}
+.rv{border:1px solid var(--ln);border-left-width:6px;border-radius:12px;background:var(--sf);margin-top:8px;padding:10px 14px}
+.rv.ok{border-left-color:var(--gr)}.rv.no{border-left-color:var(--rd)}.rv.em{border-left-color:var(--mut)}
+.rv summary{cursor:pointer;font-weight:700}.rv p{margin:8px 0}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:40;padding:16px}
+.box{background:var(--sf);border-radius:16px;padding:22px;max-width:420px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="modal" hidden><div class="box" role="dialog" aria-modal="true"><h2>Akhiri ujian?</h2><p id="mt"></p><div class="row"><button class="btn ghost" data-act="no">Kembali ke soal</button><button class="btn" data-act="yes">Ya, akhiri</button></div></div></div>
+<script>
+const DUR=45*60,B=["Al-Qur’an","Al-Hadits","Aqidah","Akhlaq","Tarikh"];
+// [soal, jawaban benar, pengecoh 1, 2, 3]
+const P1=[
+["Perhatikan penggalan QS. An-Naba’ ayat 7: “wal jibāla autādā”. Kata autād dalam ayat tersebut berarti …","pasak","hamparan","atap","cahaya"],
+["Pada QS. Az-Zalzalah ayat 7–8, kata dzarrah berarti …","benda yang sangat kecil","gunung yang besar","lautan yang luas","harta yang banyak"],
+["Menurut QS. At-Taubah: 60, golongan al-mu’allafati qulūbuhum (muallaf) adalah orang yang …","baru masuk Islam atau perlu dikuatkan hatinya","sudah lama beribadah dan hidup berkecukupan","pandai membaca Al-Qur’an","bertugas mengumpulkan zakat"],
+["Lanjutan ayat إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ (QS. Al-‘Asr: 2) adalah …","إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ","وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ","كَلَّا سَوْفَ تَعْلَمُونَ","وَالْعَادِيَاتِ ضَبْحًا"],
+["Lanjutan ayat إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا (QS. Az-Zalzalah: 1) adalah …","وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا","وَقَالَ الْإِنْسَانُ مَا لَهَا","يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا","فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ"],
+["Lanjutan ayat سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى (QS. Al-A‘la: 1) adalah …","الَّذِي خَلَقَ فَسَوَّى","وَالَّذِي قَدَّرَ فَهَدَى","وَالَّذِي أَخْرَجَ الْمَرْعَى","فَجَعَلَهُ غُثَاءً أَحْوَى"],
+["Agar tidak termasuk orang yang merugi menurut QS. Al-‘Asr, Rina memanfaatkan waktunya dengan …","beriman, beramal saleh, serta saling menasihati dalam kebenaran dan kesabaran","bermain sepuasnya karena waktu masih panjang","menunda pekerjaan sampai besok","menyendiri tanpa bergaul dengan teman"],
+["Pak Hasan mengumpulkan zakat dari warga. Sesuai QS. At-Taubah: 60, zakat itu harus disalurkan kepada …","fakir, miskin, dan golongan lain yang berhak (mustahiq)","tetangga yang hidupnya sudah berkecukupan","teman dekat Pak Hasan saja","siapa pun yang meminta"],
+["Sekolah Dina mengadakan penanaman pohon dan memilah sampah. Kegiatan ini sesuai pesan QS. Al-Mulk: 15, yaitu …","bumi diciptakan mudah untuk dimanfaatkan sekaligus harus dijaga kelestariannya","bumi boleh dimanfaatkan tanpa batas","bumi hanya untuk orang kaya","bumi tidak perlu dirawat karena akan selalu ada"],
+["QS. Al-Mujadilah: 11 menyatakan Allah mengangkat derajat orang beriman dan berilmu. Sikap yang sesuai pesan ayat itu adalah …","rajin belajar dan mengamalkan ilmu","belajar hanya ketika ada ujian","merasa sudah pintar lalu berhenti belajar","menyembunyikan ilmu dari teman"],
+["Dina membantu ibu memasak. Menurut hadits “Innamal a‘mālu bin-niyyāt”, amal Dina bernilai pahala jika dilakukan …","karena mengharap ridha Allah","agar dipuji teman","supaya mendapat hadiah","karena takut dimarahi"],
+["Hadits “Thalabul ‘ilmi farīdhatun ‘alā kulli muslim” mengandung pesan bahwa menuntut ilmu hukumnya …","wajib bagi setiap muslim","sunnah bagi yang mampu","boleh ditinggalkan","wajib hanya bagi anak laki-laki"],
+["Rasulullah saw. bersabda, “Barang siapa beriman kepada Allah dan hari akhir, hendaklah berkata baik atau diam.” Saat marah kepada teman, sikap yang tepat adalah …","memilih diam dan menenangkan diri","membalas dengan kata-kata kasar","membicarakan keburukannya kepada teman lain","menyindirnya lewat pesan singkat"],
+["Menurut hadits “Al-muslimu man salimal muslimūna min lisānihī wa yadih”, muslim sejati adalah orang yang …","orang lain selamat dari gangguan lisan dan tangannya","paling banyak berbicara","paling kuat fisiknya","paling banyak temannya"],
+["Berdasarkan hadits tentang shalat berjamaah, shalat berjamaah lebih utama daripada shalat sendirian dengan selisih … derajat.","27","7","17","70"],
+["Setelah berbuat salah, Fajar bertobat dengan sungguh-sungguh dan yakin tobatnya diterima karena Allah bersifat …","Al-Ghaffar (Maha Pengampun)","Al-Qawiyy (Maha Kuat)","Ar-Razzaq (Maha Pemberi Rezeki)","Al-Malik (Maha Merajai)"],
+["Malaikat yang bertugas membagikan rezeki kepada makhluk adalah …","Mikail","Jibril","Israfil","Izrail"],
+["Hari ketika seluruh manusia dibangkitkan dari kubur disebut …","Yaumul Ba’ats","Yaumul Hisab","Alam Barzakh","Yaumul Mahsyar"],
+["Rafi sudah belajar giat, tetapi nilainya belum memuaskan. Sikap beriman kepada qada dan qadar yang tepat adalah …","menerima dengan sabar, mengevaluasi diri, dan terus berusaha","menyalahkan takdir","berhenti belajar karena merasa sudah ditakdirkan","menyalahkan guru"],
+["Perbuatan yang termasuk syirik dan harus dijauhi adalah …","meminta lulus ujian kepada pohon keramat","berdoa kepada Allah sebelum ujian","belajar tekun lalu bertawakal","meminta doa restu orang tua"],
+["Menolong teman tanpa berharap pujian, semata-mata karena Allah, adalah contoh sikap …","ikhlas","riya’","nifaq","takabur"],
+["Sebelum lomba, Rafi berlatih keras, lalu menyerahkan hasilnya kepada Allah. Sikap Rafi disebut …","tawakal","putus asa","ujub","malas"],
+["Ketika ibu meminta bantuan saat Salsa asyik bermain, sikap birrul walidain yang tepat adalah …","segera membantu dengan senang hati","menunda sampai permainan selesai","pura-pura tidak mendengar","membantu sambil menggerutu"],
+["Di grup pesan beredar kabar bahwa seorang teman berbohong. Sikap yang sesuai budaya tabayyun adalah …","memeriksa kebenaran kabar sebelum mempercayai atau menyebarkannya","langsung menyebarkannya agar teman lain tahu","ikut mengomentari dengan kata-kata buruk","mempercayainya karena banyak yang membagikan"],
+["Sikap yang mencerminkan Islam rahmatan lil ‘alamin terhadap lingkungan adalah …","menyiram tanaman dan memberi makan hewan peliharaan","memetik bunga taman sekolah sembarangan","membuang sampah ke sungai","mengganggu hewan agar berlari"],
+["Kisah Nabi Ibrahim yang taat menyembelih putranya, Ismail, menjadi dasar disyariatkannya ibadah …","kurban","zakat fitrah","puasa Ramadhan","shalat Tarawih"],
+["Wahyu pertama (QS. Al-‘Alaq: 1–5) diterima Nabi Muhammad saw. di …","Gua Hira","Gua Tsur","Masjidil Aqsha","Jabal Uhud"],
+["Penduduk Madinah yang menolong kaum Muhajirin ketika hijrah disebut kaum …","Anshar","Quraisy","Muallaf","Badui"],
+["Khalifah yang dikenal sangat dermawan, antara lain membeli sumur Raumah untuk kaum muslimin, adalah …","Utsman bin Affan","Umar bin Khattab","Abu Bakar ash-Shiddiq","Ali bin Abi Thalib"],
+["Nyai Walidah, istri K.H. Ahmad Dahlan, merintis pengajian untuk kaum perempuan bernama …","Sopo Tresno","Pengajian Subuh","Majelis Ta’lim","Taman Pustaka"]
+];
+const P2=[
+["Dalam QS. Al-Fatihah ayat 6, “Ihdinash-shirāthal mustaqīm”, kata ihdinā berarti …","tunjukilah kami","ampunilah kami","lindungilah kami","kasihanilah kami"],
+["QS. At-Thariq: 10 menyatakan manusia kelak tidak memiliki kekuatan dan nāshir. Kata nāshir berarti …","penolong","penunjuk jalan","pemberi rezeki","penghibur"],
+["Ramadhan dijuluki Syahrul Qur’an (bulan Al-Qur’an) karena …","pada bulan itu Al-Qur’an mulai diturunkan","Al-Qur’an hanya boleh dibaca pada bulan itu","pada bulan itu Rasulullah saw. dilahirkan","semua orang wajib menghafal Al-Qur’an pada bulan itu"],
+["Lanjutan ayat قُلْ أَعُوذُ بِرَبِّ النَّاسِ (QS. An-Nas: 1) adalah …","مَلِكِ النَّاسِ","إِلَهِ النَّاسِ","مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ","الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ"],
+["Lanjutan ayat أَلْهَاكُمُ التَّكَاثُرُ (QS. At-Takatsur: 1) adalah …","حَتَّى زُرْتُمُ الْمَقَابِرَ","كَلَّا سَوْفَ تَعْلَمُونَ","ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ","لَتَرَوُنَّ الْجَحِيمَ"],
+["Lanjutan ayat تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ (QS. Al-Mulk: 1) adalah …","وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ","الَّذِي خَلَقَ سَبْعَ سَمَاوَاتٍ طِبَاقًا","وَلَقَدْ زَيَّنَّا السَّمَاءَ الدُّنْيَا بِمَصَابِيحَ"],
+["Selama Ramadhan, keluarga Hana membiasakan membaca dan memahami Al-Qur’an. Hal ini sesuai QS. Al-Baqarah: 185 yang menyebut Al-Qur’an sebagai …","petunjuk bagi manusia dan penjelas petunjuk itu","bacaan khusus bulan Ramadhan saja","hiasan di rumah","bacaan untuk orang tertentu"],
+["Raka menemukan uang kecil milik temannya dan mengembalikannya, meski tidak ada yang melihat. Sikap ini sejalan dengan QS. Az-Zalzalah: 7–8 yang mengajarkan bahwa …","sekecil apa pun amal baik dan buruk akan dibalas","hanya amal yang besar yang dihitung","amal yang tersembunyi tidak dihitung","amal buruk yang kecil boleh diabaikan"],
+["Sebuah lembaga zakat memberi modal usaha dan pelatihan kepada keluarga miskin agar mandiri. Langkah ini sesuai QS. At-Taubah: 60 tentang …","pemberdayaan mustahiq agar kelak menjadi muzaki","pembagian zakat hanya kepada amil","penyimpanan zakat agar tidak habis","pembatasan zakat hanya untuk makanan"],
+["Saat guru meminta murid bergeser agar teman yang baru datang mendapat tempat, Fadil segera berlapang-lapang. Sikap ini sesuai pesan QS. Al-Mujadilah: 11, yaitu …","memberi kelapangan di majelis ilmu akan dibalas kelapangan oleh Allah","mengutamakan tempat duduk sendiri","tidak peduli pada teman","menolak perintah guru"],
+["Hadits “Al-kayyisu man dāna nafsahu wa ‘amila limā ba‘dal maut” menyebut orang yang cerdas adalah orang yang …","mengoreksi diri dan menyiapkan bekal untuk akhirat","memiliki nilai tertinggi","memiliki harta paling banyak","paling pandai berbicara"],
+["Dika tidak mencontek saat ujian meski tidak ada yang mengawasi. Sikap ini sesuai hadits …","Ittaqillāha haitsumā kunta (bertakwalah kepada Allah di mana pun berada)","Ath-thuhūru syathrul īmān (kebersihan sebagian dari iman)","Thalabul ‘ilmi farīdhah (menuntut ilmu itu wajib)","Shalātul jamā‘ah tafdhulu (shalat berjamaah lebih utama)"],
+["Hadits “Iyyākum wazh-zhanna fa innazh-zhanna akdzabul hadīts” memerintahkan kita menjauhi prasangka buruk karena prasangka adalah …","perkataan yang paling dusta","perkataan yang paling lembut","perkataan yang paling benar","perkataan yang paling bijak"],
+["Rasulullah saw. memerintahkan agar memuliakan tetangga. Ketika tetangga Ani sakit, sikap yang sesuai hadits itu adalah …","menjenguk dan membantunya","membiarkannya karena bukan keluarga","menggunjingkan penyakitnya","menjauhinya agar tidak tertular"],
+["Hadits “Ahabbud-dīni ilallāhil hanīfiyyatus samhah” mengajarkan bahwa Islam adalah agama yang …","lurus dan toleran, tidak memberatkan","keras dan memaksa","tertutup dari orang lain","hanya untuk kelompok tertentu"],
+["Allah tidak membutuhkan siapa pun, sedangkan semua makhluk bergantung kepada-Nya. Hal ini sesuai Asmaul Husna …","As-Samad","Al-Wahhab","Al-Quddus","Ar-Rahim"],
+["Kitab Zabur diturunkan Allah kepada Nabi …","Daud","Musa","Isa","Muhammad"],
+["Alam yang menjadi pembatas antara kehidupan di dunia dan hari kebangkitan disebut …","Alam Barzakh","Yaumul Hisab","Yaumul Ba’ats","Yaumul Mahsyar"],
+["Saat hujan deras, Bima lupa membawa payung dan basah kuyup. Ia berkata, “Mungkin ini ketentuan Allah, lain kali aku lebih siap.” Sikap Bima menunjukkan …","iman kepada qada dan qadar disertai ikhtiar","sikap putus asa","menyalahkan cuaca","menyepelekan persiapan"],
+["Berpura-pura beriman di depan orang beriman, tetapi menyembunyikan kekafiran di dalam hati, disebut …","nifaq","riya’","syirik","khurafat"],
+["Setelah juara kelas, Lia mengucap Alhamdulillah dan berbagi buku bekas kepada teman. Sikap Lia mencerminkan …","syukur","sombong","riya’","tamak"],
+["Naufal membiasakan shalat Subuh berjamaah setiap hari walau cuaca dingin. Sikap konsisten ini disebut …","istiqamah","tawakal","ujub","tamak"],
+["Rani meminjam buku perpustakaan dan mengembalikannya tepat waktu dalam keadaan baik. Sikap Rani menunjukkan …","amanah","khianat","kikir","iri hati"],
+["Menceritakan keburukan teman di belakangnya, meskipun benar adanya, disebut …","ghibah","fitnah","tabayyun","toleransi"],
+["Kelas Aisyah memanfaatkan botol bekas menjadi pot tanaman dan merawatnya bergantian. Sikap ini menunjukkan …","kepedulian terhadap lingkungan sebagai wujud rahmatan lil ‘alamin","pemborosan waktu belajar","kegiatan yang tidak bermanfaat","kegiatan yang tidak berkaitan dengan ajaran Islam"],
+["Nabi Musa as. tetap berdakwah dengan sabar menghadapi Fir’aun. Teladan yang dapat dicontoh adalah …","sabar dan teguh menyampaikan kebenaran meski menghadapi penguasa zalim","membalas kezaliman dengan kekerasan","menghindari dakwah demi keselamatan","menyerah ketika ditentang"],
+["Perintah shalat lima waktu diterima Nabi Muhammad saw. dalam peristiwa …","Isra’ Mi‘raj","Hijrah","Fathu Makkah","Perang Badar"],
+["Saat Fathu Makkah, Rasulullah saw. memaafkan penduduk Makkah yang dahulu memusuhinya. Sikap ini menunjukkan …","kemuliaan akhlak dan sifat pemaaf","dendam yang tertunda","kelemahan seorang pemimpin","ketakutan terhadap musuh"],
+["Khalifah yang pada malam hijrah berani tidur di tempat tidur Rasulullah saw. adalah …","Ali bin Abi Thalib","Abu Bakar ash-Shiddiq","Umar bin Khattab","Utsman bin Affan"],
+["Salah satu pembaruan K.H. Ahmad Dahlan adalah mendirikan sekolah yang memadukan …","pelajaran agama dan pelajaran umum","pelajaran bela diri saja","pelajaran seni saja","pelajaran umum tanpa agama"]
+];
+const P3=[
+["Perhatikan QS. An-Naba’ ayat 6: “Alam naj‘alil ardha mihādā”. Kata mihād berarti …","hamparan","atap","pasak","perhiasan"],
+["Dalam QS. Al-A‘la ayat 1, “Sabbihisma rabbikal a‘lā”, kata sabbih berarti …","sucikanlah (bertasbihlah)","bacalah","tinggalkanlah","ingatlah"],
+["QS. Al-Baqarah: 185 menyebut Al-Qur’an sebagai “hudan linnās wa bayyinātin minal hudā wal furqān”. Kata al-furqān berarti …","pembeda antara yang benar dan yang salah","bacaan yang indah","penerang di waktu malam","kitab terdahulu"],
+["Lanjutan ayat وَالسَّمَاءِ ذَاتِ الْبُرُوجِ (QS. Al-Buruj: 1) adalah …","وَالْيَوْمِ الْمَوْعُودِ","وَشَاهِدٍ وَمَشْهُودٍ","قُتِلَ أَصْحَابُ الْأُخْدُودِ","النَّارِ ذَاتِ الْوَقُودِ"],
+["Lanjutan ayat قُلْ هُوَ اللَّهُ أَحَدٌ (QS. Al-Ikhlas: 1) adalah …","اللَّهُ الصَّمَدُ","لَمْ يَلِدْ وَلَمْ يُولَدْ","وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ","قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ"],
+["Ayat terakhir QS. Al-Kafirun (ayat 6) adalah …","لَكُمْ دِينُكُمْ وَلِيَ دِينِ","لَا أَعْبُدُ مَا تَعْبُدُونَ","وَلَا أَنَا عَابِدٌ مَا عَبَدْتُمْ","قُلْ يَا أَيُّهَا الْكَافِرُونَ"],
+["Fitri sedang sakit sehingga tidak berpuasa, lalu menggantinya di hari lain. Hal ini sesuai QS. Al-Baqarah: 185 yang menegaskan bahwa …","Allah menghendaki kemudahan, bukan kesukaran, bagi hamba-Nya","orang sakit tetap wajib berpuasa tanpa pengganti","orang sakit tidak perlu mengganti puasa","puasa boleh ditinggalkan oleh siapa saja"],
+["Teman mengajak Dio membolos. Dio menolak dan mengingatkannya dengan baik. Sikap Dio sesuai QS. Al-‘Asr, yaitu …","saling menasihati dalam kebenaran dan kesabaran","membiarkan teman berbuat salah","mengikuti ajakan agar tidak dimusuhi","mengejek teman yang berbuat salah"],
+["QS. Al-Mulk: 15 menyebut “famsyū fī manākibihā wa kulū min rizqih” (berjalanlah di penjurunya dan makanlah sebagian rezeki-Nya). Pesan pokoknya adalah …","manusia dianjurkan berusaha mencari rezeki dan mensyukurinya","rezeki datang tanpa perlu berusaha","rezeki hanya untuk yang berdiam diri","rezeki boleh dicari dengan cara apa pun"],
+["Gita ingin membuang sampah plastik sembarangan karena “cuma sedikit”. Menurut QS. Az-Zalzalah: 7–8, sikap yang benar adalah …","menjauhi keburukan sekecil apa pun karena akan dihisab","membiarkannya karena keburukan kecil tidak dihitung","menunggu sampai tidak ada yang melihat","menganggapnya tidak masalah"],
+["Salma menjaga kebersihan tubuh, pakaian, dan kamarnya setiap hari. Hal ini sesuai hadits “Ath-thuhūru syathrul īmān”, yang berarti …","kebersihan atau kesucian adalah bagian penting dari iman","kebersihan hanya urusan petugas kebersihan","kebersihan tidak berkaitan dengan ibadah","kebersihan hanya perlu saat ada tamu"],
+["Pada hadits “Thalabul ‘ilmi farīdhatun ‘alā kulli muslim”, kata farīdhah berarti …","kewajiban","kebiasaan","pilihan","hadiah"],
+["Menurut hadits, orang yang ingin dilapangkan rezekinya dan dipanjangkan umurnya hendaklah …","menyambung silaturahmi","memutus hubungan keluarga","menyimpan dendam","menjauhi saudara"],
+["Hadits “Al-mu’minu lil mu’mini kal bunyān” mengumpamakan sesama mukmin seperti …","satu bangunan yang saling menguatkan","dua pohon yang saling bersaing","batu-batu yang berserakan","air dan minyak yang tak menyatu"],
+["Dalam kerja kelompok dengan teman yang berbeda agama, sikap yang sesuai prinsip agama yang lurus dan toleran adalah …","bekerja sama dalam kebaikan dan menghormati keyakinan masing-masing","memaksa teman mengikuti agamanya","menolak bergaul dengan teman yang berbeda agama","mengejek keyakinan teman"],
+["Pak Tani bekerja keras lalu yakin Allah memberi hasilnya. Keyakinan ini sesuai Asmaul Husna …","Ar-Razzaq (Maha Pemberi Rezeki)","Al-Quddus (Maha Suci)","Al-Malik (Maha Merajai)","Al-Ghaffar (Maha Pengampun)"],
+["Nabi berikut yang termasuk Ulul Azmi adalah …","Nabi Musa","Nabi Daud","Nabi Sulaiman","Nabi Yunus"],
+["Hari ketika seluruh manusia dikumpulkan di suatu tempat untuk dihisab disebut …","Yaumul Mahsyar","Yaumul Ba’ats","Alam Barzakh","Alam Dunia"],
+["Salah satu bukti iman kepada hari akhir adalah …","berusaha beramal saleh karena yakin amal akan dihisab","menunda tobat sampai tua","menganggap dosa kecil tidak penting","hanya beribadah pada bulan Ramadhan"],
+["Percaya bahwa kucing hitam yang melintas akan membawa sial adalah contoh …","takhayul","tauhid","tawakal","ikhlas"],
+["Rumah Pak Joko kebanjiran. Ia tetap tenang dan bergotong royong membersihkan rumah. Sikap Pak Joko adalah …","sabar menghadapi musibah","marah dan menyalahkan Allah","putus asa","menyalahkan tetangga"],
+["Bima tidak terpilih menjadi wakil lomba, tetapi ia berkata, “Pasti ada hikmah dari Allah.” Sikap Bima disebut …","husnudzon kepada Allah","su’udzon","iri hati","putus asa"],
+["Saat guru memasuki kelas, sikap hormat murid yang tepat adalah …","menyapa dengan sopan dan memperhatikan pelajaran","tetap bercanda dengan suara keras","mengabaikan sapaan guru","memotong pembicaraan guru"],
+["Tetangga Bu Sari merayakan hari besar agamanya. Sikap toleran yang tepat adalah …","menghormati dan tidak mengganggu perayaan mereka","mengejek perayaan mereka","melarang mereka merayakannya","memusuhi mereka"],
+["Fira melihat kucing kelaparan di depan rumahnya. Sikap yang mencerminkan kasih sayang kepada hewan adalah …","memberinya makan dan minum","mengusirnya dengan lemparan batu","membiarkannya begitu saja","mengurungnya tanpa makanan"],
+["Mukjizat Nabi Isa as. yang terkenal adalah …","menyembuhkan orang sakit dan menghidupkan orang mati dengan izin Allah","membelah Laut Merah","tidak terbakar api yang menyala","mengendalikan angin"],
+["Nabi Muhammad saw. dilahirkan pada tahun yang dikenal sebagai …","Tahun Gajah","Tahun Hijrah","Tahun Duka Cita","Tahun Fathu Makkah"],
+["Piagam Madinah dibuat Rasulullah saw. untuk …","mengatur hidup bersama yang damai antarkelompok di Madinah","mengusir penduduk yang berbeda agama","menyatakan perang kepada Makkah","menetapkan pajak bagi kaum Muhajirin"],
+["Khalifah Umar bin Khattab sering meronda malam agar rakyatnya tidak kelaparan. Teladan kepemimpinan beliau adalah …","adil dan peduli kepada rakyat","mencari pujian rakyat","menghindari tanggung jawab","menumpuk kekayaan"],
+["K.H. Ahmad Dahlan mengajarkan QS. Al-Ma‘un berulang kali, lalu mengajak murid menolong anak yatim dan fakir miskin. Pelajaran dari teladan ini adalah …","ilmu agama harus diwujudkan dalam amal nyata untuk menolong sesama","cukup menghafal tanpa mengamalkan","membaca berulang tanpa perlu memahami","belajar agama hanya untuk diri sendiri"]
+];
+const P4=[
+["Dalam QS. An-Naba’ ayat 6–7, bumi disebut mihād dan gunung disebut autād. Perbandingan makna yang tepat adalah …","bumi sebagai hamparan tempat tinggal, gunung sebagai pasak yang menjaga kestabilannya","bumi sebagai pasak, gunung sebagai hamparan","bumi sebagai atap, gunung sebagai pelindung","bumi sebagai pelita, gunung sebagai pasak"],
+["QS. At-Thariq: 10, “fa mā lahū min quwwatin wa lā nāshir”, bermakna bahwa pada hari kiamat manusia …","tidak memiliki kekuatan sendiri maupun penolong","memiliki kekuatan, tetapi tidak punya penolong","tidak punya kekuatan, tetapi punya banyak penolong","memiliki kekuatan dan penolong yang banyak"],
+["Pada QS. At-Taubah: 60 terdapat golongan al-‘āmilīna ‘alaihā dan al-mu’allafati qulūbuhum. Perbedaan keduanya adalah …","amil bertugas mengurus zakat, muallaf adalah orang yang hatinya perlu dikuatkan terhadap Islam","amil adalah orang yang baru masuk Islam, muallaf adalah pengurus zakat","keduanya sama-sama orang miskin","amil menerima zakat karena berutang, muallaf karena dalam perjalanan"],
+["Ayat yang tepat setelah وَالَّذِي قَدَّرَ فَهَدَى (QS. Al-A‘la: 3) adalah …","وَالَّذِي أَخْرَجَ الْمَرْعَى","فَجَعَلَهُ غُثَاءً أَحْوَى","سَنُقْرِئُكَ فَلَا تَنْسَى","الَّذِي خَلَقَ فَسَوَّى"],
+["Ayat yang tepat setelah يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا (QS. Az-Zalzalah: 4) adalah …","بِأَنَّ رَبَّكَ أَوْحَى لَهَا","يَوْمَئِذٍ يَصْدُرُ النَّاسُ أَشْتَاتًا","وَقَالَ الْإِنْسَانُ مَا لَهَا","فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ"],
+["Urutan surah berikut yang sesuai nomor urut dalam mushaf (dari yang paling awal) adalah …","Al-Mulk, An-Naba’, Al-A‘la, Az-Zalzalah","An-Naba’, Al-Mulk, Al-A‘la, Az-Zalzalah","Al-Mulk, Al-A‘la, An-Naba’, Az-Zalzalah","Al-Mulk, An-Naba’, Az-Zalzalah, Al-A‘la"],
+["Hubungan Ramadhan dan Al-Qur’an yang tepat menurut QS. Al-Baqarah: 185 adalah …","Ramadhan dimuliakan karena Al-Qur’an mulai diturunkan di dalamnya, sehingga puasa dan mempelajari Al-Qur’an saling menguatkan","Ramadhan hanya bulan puasa dan tidak berkaitan dengan Al-Qur’an","Al-Qur’an hanya boleh dibaca selama Ramadhan","puasa tidak perlu disertai pemahaman Al-Qur’an"],
+["Salsa menyusun jadwal harian: belajar, shalat tepat waktu, membantu ibu, dan mengingatkan teman agar tidak berbohong. Kegiatan yang paling mencerminkan “wa tawāshau bil haqq” (QS. Al-‘Asr) adalah …","mengingatkan teman agar tidak berbohong","belajar","shalat tepat waktu","membantu ibu"],
+["Sebuah desa memanfaatkan hutan untuk kayu dan lahan, tetapi menanam kembali dan melarang penebangan liar. Kesimpulan yang paling tepat menurut QS. Al-Mulk: 15 adalah …","bumi dimudahkan untuk dimanfaatkan, tetapi pemanfaatan harus disertai tanggung jawab menjaganya","bumi dimudahkan sehingga boleh dieksploitasi sebebasnya","bumi harus dibiarkan tanpa dimanfaatkan","pemanfaatan bumi hanya boleh dilakukan oleh pemerintah"],
+["QS. Al-Mujadilah: 11 menyebut Allah mengangkat derajat orang-orang yang beriman dan diberi ilmu. Kesimpulan yang tepat adalah derajat tinggi diperoleh orang yang …","memadukan iman dan ilmu","hanya berilmu tanpa iman","hanya beriman tanpa mau belajar","hanya memiliki jabatan"],
+["Rudi bersedekah Rp10.000 agar dipuji, sedangkan Wawan bersedekah Rp10.000 untuk mengharap ridha Allah. Menurut hadits “Innamal a‘mālu bin-niyyāt”, kesimpulan yang tepat adalah …","nilai amal keduanya berbeda karena niatnya berbeda, walau bentuk amalnya sama","nilai keduanya sama karena jumlahnya sama","amal Rudi lebih baik karena dilihat banyak orang","keduanya tidak bernilai karena jumlahnya kecil"],
+["Hadits “Al-kayyisu man dāna nafsahu” menggambarkan orang cerdas sebagai orang yang menghisab dirinya. Contoh perilaku yang paling tepat adalah …","meninjau kesalahan hari itu setiap malam lalu bertekad memperbaikinya","membandingkan nilai dengan teman lalu merasa unggul","menyalahkan keadaan atas kesalahannya","menunda penyesalan sampai dewasa"],
+["Kabar buruk tentang Dedi beredar di sekolah. Ani tidak ikut membicarakannya, tidak menyebarkannya, dan memilih bertanya langsung kepada Dedi. Sikap Ani paling mencerminkan hadits tentang …","menjauhi prasangka buruk dan menjaga lisan","keutamaan shalat berjamaah","kewajiban menuntut ilmu","kebersihan sebagian dari iman"],
+["Hadits menyebut orang beriman tidak membiarkan tetangganya kelaparan sementara ia kenyang. Penerapan yang paling tepat adalah …","peka terhadap kebutuhan tetangga dan berbagi makanan dengannya","menyimpan makanan agar tidak habis","membagi makanan hanya kepada tetangga sesama suku","membiarkannya karena dianggap urusan pemerintah"],
+["Seorang murid rutin shalat berjamaah di masjid, tetapi tetap menghormati teman yang berbeda pendapat dalam masalah cabang (furu’). Sikap itu menunjukkan …","kesungguhan beribadah yang disertai kelapangan terhadap perbedaan","fanatik pada pendapat sendiri","meremehkan ibadah","tertutup dari perbedaan"],
+["Fina menyadari Allah Maha Suci dari segala kekurangan sehingga ia tidak membayangkan Allah serupa makhluk. Keyakinan ini selaras dengan Asmaul Husna …","Al-Quddus","Al-Malik","Al-Qawiyy","Ar-Rahman"],
+["Pasangan malaikat dan tugasnya yang benar adalah …","Israfil meniup sangkakala dan Mikail membagikan rezeki","Jibril membagikan rezeki dan Mikail menyampaikan wahyu","Izrail meniup sangkakala dan Israfil mencabut nyawa","Malik menjaga surga dan Ridwan menjaga neraka"],
+["Urutan peristiwa yang benar setelah kematian adalah …","Alam Barzakh, Yaumul Ba’ats, Yaumul Mahsyar, Yaumul Hisab","Yaumul Hisab, Yaumul Mahsyar, Yaumul Ba’ats, Alam Barzakh","Alam Barzakh, Yaumul Mahsyar, Yaumul Ba’ats, Yaumul Hisab","Yaumul Ba’ats, Alam Barzakh, Yaumul Hisab, Yaumul Mahsyar"],
+["Pernyataan yang paling tepat tentang qada dan qadar adalah …","ketentuan Allah berlaku, tetapi manusia diperintahkan berikhtiar dan dimintai pertanggungjawaban atas pilihannya","takdir membuat manusia tidak perlu berusaha","manusia bebas sepenuhnya tanpa kehendak Allah","hanya takdir baik yang berasal dari ketentuan Allah"],
+["(1) Ali shalat khusyuk saat dilihat orang agar dipuji. (2) Budi meminta pertolongan kepada jin penunggu pohon. (3) Candra berpura-pura beriman, padahal mengingkari di dalam hati. Istilah yang tepat untuk (1), (2), (3) adalah …","riya’, syirik, nifaq","syirik, riya’, nifaq","nifaq, syirik, riya’","riya’, nifaq, syirik"],
+["Raka belajar sungguh-sungguh lalu berserah kepada Allah. Rafi tidak belajar dan berkata, “Serahkan saja kepada Allah.” Pernyataan yang tepat adalah …","Raka bertawakal, sedangkan Rafi bersikap pasrah yang keliru","keduanya sama-sama bertawakal","Rafi lebih bertawakal karena tidak khawatir","keduanya keliru karena berserah kepada Allah"],
+["Naura rajin menabung untuk zakat, tetapi mulai malas karena tidak ada yang memuji. Nilai akhlak yang perlu diperkuat agar ia tetap beramal adalah …","ikhlas dan istiqamah","riya’ dan ujub","tamak dan hasad","qana’ah dan tawadhu’"],
+["Ketua kelas dititipi uang kas, lalu memakai sebagian untuk jajan dengan niat menggantinya besok. Penilaian yang tepat adalah …","melanggar amanah karena memakai titipan tanpa izin, walau berniat mengganti","tidak masalah karena akan diganti","tidak masalah karena jumlahnya kecil","boleh karena ia ketua kelas"],
+["Tiara menerima pesan berantai bahwa penjual kantin memakai bahan terlarang, lengkap dengan foto buram. Langkah yang paling tepat adalah …","tidak menyebarkannya dan memeriksa kebenarannya kepada pihak yang berwenang","menyebarkannya agar orang lain waspada","mengomentari bahwa pesan itu pasti benar","menunggu orang lain menyebarkannya lebih dulu"],
+["Membuat pot dari botol bekas lebih sesuai prinsip rahmatan lil ‘alamin daripada membeli botol plastik baru karena …","mengurangi sampah sekaligus merawat tumbuhan","membuat kita lebih hemat uang saja, tanpa kaitan dengan lingkungan","botol baru lebih sulit didapat","pot tanaman wajib terbuat dari plastik"],
+["Hikmah terpenting dari kisah penyembelihan Ismail oleh Nabi Ibrahim adalah …","kesiapan menaati perintah Allah, lalu Allah menggantinya dengan sembelihan hewan","Allah menghendaki manusia dikorbankan setiap tahun","perintah Allah boleh dilaksanakan setengah-setengah","anak harus menuruti ayah dalam segala hal"],
+["Urutan peristiwa yang benar dari yang paling awal adalah …","kelahiran Nabi, wahyu pertama, dakwah terang-terangan, Isra’ Mi‘raj","wahyu pertama, kelahiran Nabi, Isra’ Mi‘raj, dakwah terang-terangan","kelahiran Nabi, dakwah terang-terangan, wahyu pertama, Isra’ Mi‘raj","kelahiran Nabi, Isra’ Mi‘raj, wahyu pertama, dakwah terang-terangan"],
+["Persaudaraan Muhajirin–Anshar dan Piagam Madinah sama-sama menunjukkan strategi Rasulullah saw. membangun …","persatuan dan tatanan masyarakat Madinah yang adil dan damai","kekuatan militer semata","kekuasaan satu suku","perdagangan dengan Makkah"],
+["Pasangan khalifah dan keteladanannya yang benar adalah …","Ali bin Abi Thalib: berani, menggantikan Nabi di tempat tidur saat hijrah","Abu Bakar: dijuluki Al-Faruq karena tegas membedakan yang benar dan salah","Umar bin Khattab: dermawan, membeli sumur Raumah","Utsman bin Affan: khalifah pertama setelah Rasulullah wafat"],
+["Sopo Tresno menjadi cikal bakal ‘Aisyiyah. Kesimpulan yang tepat tentang peran Nyai Walidah adalah …","merintis pengajian dan pemberdayaan perempuan sehingga perempuan terdidik dan berperan di masyarakat","mendirikan Muhammadiyah seorang diri","membatasi perempuan hanya di rumah","hanya mendampingi suami tanpa gerakan sendiri"]
+];
+const P5=[
+["Pada QS. Az-Zalzalah ayat 6, “yaumaidzin yashdurun-nāsu asytātā”, kata asytātā berarti …","berkelompok-kelompok (terpisah-pisah) untuk diperlihatkan amalnya","berbaris rapi dengan pakaian seragam","dalam keadaan tertidur lelap","bersatu dalam satu kelompok besar"],
+["QS. Al-Baqarah: 185, “Yurīdullāhu bikumul yusra wa lā yurīdu bikumul ‘usr”. Kata yusr dan ‘usr berturut-turut berarti …","kemudahan dan kesukaran","kesukaran dan kemudahan","kekayaan dan kemiskinan","kebahagiaan dan kesedihan"],
+["QS. Al-Fatihah ayat 7, “ghairil maghdhūbi ‘alaihim wa ladh-dhāllīn”, berarti …","bukan (jalan) mereka yang dimurkai dan bukan (pula jalan) mereka yang sesat","bukan jalan mereka yang diberi nikmat dan bukan jalan yang lurus","jalan mereka yang dimurkai dan jalan mereka yang sesat","jalan mereka yang beriman dan beramal saleh"],
+["Susunan yang benar dari kata acak وَعَمِلُوا – إِلَّا – الصَّالِحَاتِ – آمَنُوا – الَّذِينَ (QS. Al-‘Asr: 3) adalah …","إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ","إِلَّا الَّذِينَ وَعَمِلُوا آمَنُوا الصَّالِحَاتِ","الَّذِينَ إِلَّا آمَنُوا وَعَمِلُوا الصَّالِحَاتِ","إِلَّا آمَنُوا الَّذِينَ وَعَمِلُوا الصَّالِحَاتِ"],
+["Perhatikan pernyataan tentang QS. Al-A‘la: (1) Makkiyyah, (2) berjumlah 19 ayat, (3) surah ke-87 dalam mushaf, (4) diturunkan di Madinah. Pernyataan yang benar adalah …","(1), (2), dan (3)","(1), (3), dan (4)","(2), (3), dan (4)","(1), (2), dan (4)"],
+["Jika dibaca bersambung, tanwin pada kata عَمَلًا bertemu huruf و pada وَهُوَ الْعَزِيزُ (QS. Al-Mulk: 2). Hukum tajwidnya adalah …","idgham bighunnah","idgham bilaghunnah","ikhfa’ haqiqi","izhar halqi"],
+["QS. Az-Zalzalah: 4–5 menyebut bumi menceritakan kabarnya atas perintah Allah. Pelajaran terbaik bagi seorang anak adalah …","menyadari bahwa semua perbuatan, bahkan yang tersembunyi, memiliki saksi dan akan dipertanggungjawabkan","perbuatan yang tidak dilihat manusia tidak akan dihisab","hanya perbuatan besar yang memiliki saksi","bumi hanya bersaksi bagi orang kafir"],
+["Allah bersumpah “wal ‘ashr” sebelum menyatakan manusia berada dalam kerugian. Pesan paling tepat dari sumpah itu adalah …","waktu adalah modal hidup yang terus berjalan dan tidak bisa kembali, sehingga rugilah yang menyia-nyiakannya","waktu sore lebih mulia daripada waktu lain","waktu hanya penting bagi para pedagang","waktu adalah tanda kehancuran dunia"],
+["Bu Sari berutang untuk biaya berobat anaknya dan kini tidak mampu melunasinya. Golongan penerima zakat yang paling tepat menurut QS. At-Taubah: 60 adalah …","al-ghārimīn (orang yang berutang)","fī sabīlillāh (pejuang di jalan Allah)","al-mu’allafati qulūbuhum (muallaf)","al-‘āmilīna ‘alaihā (pengurus zakat)"],
+["QS. Al-Mulk: 15 menyebut bumi dijadikan dzālūl (mudah dijalani). Sikap yang paling selaras dengan ayat itu adalah …","memanfaatkan bumi untuk mencari rezeki halal tanpa merusaknya","membiarkan bumi tidak diolah sama sekali","mengolah bumi sebanyak-banyaknya tanpa peduli kerusakan","menyerahkan pengelolaan bumi hanya kepada orang kaya"],
+["Lanjutan hadits الْكَيِّسُ مَنْ دَانَ نَفْسَهُ وَعَمِلَ لِمَا … adalah …","بَعْدَ الْمَوْتِ","قَبْلَ الْمَوْتِ","فِي الدُّنْيَا","عِنْدَ النَّاسِ"],
+["Rafi tanpa sengaja mengejek temannya hingga sedih. Sesuai hadits “Ittaqillāha haitsumā kunta wa atbi‘is sayyi’atal hasanata tamhuhā”, langkah terbaik Rafi adalah …","meminta maaf dan menyusulnya dengan berbuat baik kepada temannya","menunggu temannya lupa","mengejek lagi agar impas","menyalahkan temannya yang terlalu sensitif"],
+["Rina melihat Tina keluar dari ruang guru sambil menangis. Teman-teman berbisik bahwa Tina dihukum karena mencontek. Sikap Rina yang paling sesuai hadits tentang larangan berprasangka buruk adalah …","tidak ikut menduga-duga, menyapa Tina dengan baik, dan menanyakan kabarnya tanpa menuduh","ikut berbisik karena mungkin benar","menjauhi Tina agar tidak dianggap bersekutu","melaporkan dugaannya kepada guru"],
+["Beberapa teman mengirim stiker yang mengejek penampilan seorang teman di grup kelas. Menurut hadits “Al-muslimu man salimal muslimūna min lisānihī wa yadih”, perbuatan itu …","tidak mencerminkan muslim sejati karena temannya tidak selamat dari gangguan lisan dan tulisan","tidak masalah karena hanya bercanda","tidak termasuk gangguan karena tidak berbicara langsung","boleh jika pelakunya banyak"],
+["Zaki menegur kasar temannya yang baru belajar shalat dan salah gerakan. Hadits “Yassirū wa lā tu‘assirū” mengajarkan Zaki untuk …","memudahkan dan mengajari dengan lembut, bukan mempersulit","menegur keras agar temannya jera","membiarkan agar tidak tersinggung","menyuruh temannya berhenti sampai mahir"],
+["Pasangan Asmaul Husna dan maknanya yang benar adalah …","Al-Ghaffar (Maha Pengampun) dan Al-Wahhab (Maha Pemberi Karunia)","Ar-Razzaq (Maha Perkasa) dan Al-Qawiyy (Maha Pemberi Rezeki)","As-Samad (Maha Suci) dan Al-Quddus (tempat bergantung)","Al-Malik (Maha Mengampuni) dan Ar-Rahman (Maha Merajai)"],
+["Kelompok nabi yang seluruhnya termasuk Ulul Azmi adalah …","Nuh, Ibrahim, Musa, dan Isa","Nuh, Ibrahim, Daud, dan Isa","Ibrahim, Musa, Sulaiman, dan Muhammad","Nuh, Yusuf, Musa, dan Isa"],
+["Menurut QS. Al-Insyiqaq: 7–8, orang yang menerima catatan amalnya dengan tangan kanan akan …","dihisab dengan perhitungan yang mudah","dihisab dengan sangat sulit","dimasukkan ke neraka","tidak diperlihatkan amalnya"],
+["Pengendara A berkata, “Kecelakaan itu takdir, jadi ugal-ugalan bukan kesalahan saya.” Pengendara B berkata, “Kecelakaan terjadi atas izin Allah, tetapi kelalaian saya tetap saya pertanggungjawabkan.” Penilaian yang sesuai iman kepada qada dan qadar adalah …","B benar karena iman kepada takdir tidak menghapus tanggung jawab atas pilihan","A benar karena semua sudah ditetapkan","keduanya benar","keduanya salah karena kecelakaan tidak ditetapkan Allah"],
+["Perbuatan yang paling jelas termasuk syirik besar adalah …","menyembelih hewan sebagai persembahan kepada penunggu laut","percaya bahwa hari tertentu pasti membawa sial","berdoa kepada Allah lalu berobat ke dokter","mengikuti tradisi menyambut bayi tanpa keyakinan khusus"],
+["Hilmi semangat mengikuti program hafalan, tetapi berhenti pada minggu ketiga karena temannya berhenti. Rahma terus setoran tiga ayat setiap hari tanpa teman. Teladan yang dapat Hilmi ambil dari Rahma adalah …","istiqamah, yaitu konsisten walau sedikit dan tidak bergantung pada dorongan orang lain","menambah hafalan sangat banyak dalam sehari lalu berhenti","menunggu semangat datang dulu","ikut berhenti bersama teman agar kompak"],
+["Setiap bersedekah, Doni memotret dan mengunggahnya dengan alasan agar orang lain tergerak. Penilaian yang tepat adalah …","perlu meluruskan niat dan menjaga ikhlas agar amal tidak jatuh pada riya’, meski tujuannya mengajak kebaikan","sudah benar karena tujuannya baik","tidak masalah asalkan jumlahnya besar","sebaiknya sedekah dihentikan sama sekali"],
+["Ayah melarang Raka naik motor sebelum cukup umur, padahal temannya boleh. Sikap birrul walidain yang paling tepat adalah …","menaati larangan karena untuk kebaikannya dan menyampaikan keinginan dengan sopan","diam-diam tetap naik motor","membantah dengan suara keras","menunggu ayah lengah"],
+["Seorang siswa menuduh Beni mencuri pulpen tanpa bukti dan menyebarkannya, padahal pulpen itu terselip. Penilaian yang tepat adalah …","fitnah, sehingga ia harus meminta maaf dan meluruskan kabar","ghibah yang diperbolehkan","tabayyun yang benar","candaan yang tidak berdosa"],
+["Saat kerja bakti, Fahri membuang sampah ke selokan agar cepat selesai, sedangkan Hana memilah sampah organik untuk kompos dan plastik untuk didaur ulang. Sikap Hana lebih sesuai rahmatan lil ‘alamin karena …","menjaga kebersihan dan kelestarian lingkungan jangka panjang tanpa merugikan makhluk lain","lebih cepat selesai","lebih rapi saat itu saja","memerlukan tenaga lebih sedikit"],
+["Pasangan nabi dan keteladanannya yang benar adalah …","Ibrahim: teguh bertauhid walau dibakar; Musa: sabar menghadapi Fir’aun","Ibrahim: dilahirkan tanpa ayah; Isa: dibakar api","Musa: membuat bahtera; Nuh: membelah laut","Ismail: ditelan ikan; Yunus: disembelih"],
+["Dakwah di Makkah semakin berat setelah Tahun Duka Cita karena Rasulullah saw. kehilangan …","Abu Thalib yang melindungi dakwah dan Khadijah yang mendukung beliau","ayahnya, Abdullah, dan ibunya, Aminah","Abu Bakar dan Umar","Hamzah dan Ali"],
+["Urutan langkah Rasulullah saw. setelah tiba di Madinah yang benar adalah …","membangun masjid, mempersaudarakan Muhajirin–Anshar, menyusun Piagam Madinah","menyusun Piagam Madinah, membangun masjid, mempersaudarakan Muhajirin–Anshar","mempersaudarakan Muhajirin–Anshar, menyusun Piagam Madinah, membangun masjid","membangun masjid, menyusun Piagam Madinah, mempersaudarakan Muhajirin–Anshar"],
+["Penghimpunan Al-Qur’an dalam satu mushaf pertama kali dilakukan pada masa khalifah …, sedangkan penyeragaman dan penggandaan mushaf dilakukan pada masa khalifah …","Abu Bakar; Utsman","Utsman; Abu Bakar","Umar; Ali","Abu Bakar; Ali"],
+["Organisasi ‘Aisyiyah, yang berawal dari pengajian Sopo Tresno yang dirintis Nyai Walidah, resmi berdiri pada tahun …","1917","1914","1912","1923"]
+];
+const P6=[
+["Frasa “farīdhatan minallāh” dalam QS. At-Taubah: 60 menegaskan bahwa pembagian zakat kepada delapan golongan merupakan …","ketetapan wajib dari Allah yang tidak boleh diubah sekehendak manusia","anjuran sunnah yang boleh diubah","kebiasaan masyarakat Arab","pilihan pengurus zakat"],
+["Kata “alam” pada awal QS. An-Naba’: 6, “Alam naj‘alil ardha mihādā”, berfungsi …","mengingatkan manusia pada bukti kekuasaan dan nikmat Allah yang nyata","menunjukkan keraguan tentang penciptaan bumi","menanyakan jumlah gunung","menolak penciptaan gunung"],
+["QS. Al-Fatihah: 5, “Iyyāka na‘budu wa iyyāka nasta‘īn”, mendahulukan kata iyyāka (hanya kepada-Mu). Pesan yang paling tepat adalah …","ibadah dan permohonan pertolongan hanya ditujukan kepada Allah","ibadah boleh ditujukan kepada siapa saja asal ikhlas","pertolongan hanya datang dari manusia","ibadah lebih penting daripada tauhid"],
+["Susunan yang benar dari kata acak تَعْلَمُونَ – ثُمَّ – سَوْفَ – كَلَّا (QS. At-Takatsur: 4) adalah …","ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ","كَلَّا ثُمَّ سَوْفَ تَعْلَمُونَ","ثُمَّ سَوْفَ كَلَّا تَعْلَمُونَ","كَلَّا سَوْفَ ثُمَّ تَعْلَمُونَ"],
+["Ayat QS. Al-Ikhlas yang diacak: (1) وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ (2) اللَّهُ الصَّمَدُ (3) قُلْ هُوَ اللَّهُ أَحَدٌ (4) لَمْ يَلِدْ وَلَمْ يُولَدْ. Urutan yang benar adalah …","3 – 2 – 4 – 1","3 – 4 – 2 – 1","2 – 3 – 4 – 1","3 – 2 – 1 – 4"],
+["Nun sukun pada kata أَنْعَمْتَ bertemu huruf ع (QS. Al-Fatihah: 7). Hukum tajwidnya adalah …","izhar halqi","ikhfa’ haqiqi","idgham bighunnah","iqlab"],
+["QS. Al-Mujadilah: 11 ditutup dengan “wallāhu bimā ta‘malūna khabīr”. Pesan yang paling tepat dari penutup ayat itu adalah …","Allah Maha Mengetahui amal, sehingga ilmu harus disertai amal dan niat yang benar","ilmu cukup dikumpulkan tanpa diamalkan","Allah hanya menilai ilmu, bukan amal","derajat tinggi ditentukan oleh pujian orang"],
+["Setelah menyempurnakan puasa, QS. Al-Baqarah: 185 menyebut tiga hal yang dianjurkan, yaitu …","menyempurnakan bilangan hari puasa, mengagungkan Allah (bertakbir), dan bersyukur","mempercepat hari puasa, memuji manusia, dan bersenang-senang","mengurangi hari puasa, bertasbih, dan beristirahat","menambah puasa setiap bulan, berdoa, dan berzakat"],
+["Agar selamat dari kerugian, QS. Al-‘Asr menyebut empat syarat, yaitu …","iman, amal saleh, saling menasihati dalam kebenaran, dan saling menasihati dalam kesabaran","iman, shalat, puasa, dan zakat","ilmu, harta, jabatan, dan usia panjang","iman, amal saleh, saling menasihati dalam kebenaran, tetapi tidak perlu bersabar"],
+["Pasangan surah dan jumlah ayatnya yang benar adalah …","Al-Mulk 30 ayat, An-Naba’ 40 ayat, Al-Buruj 22 ayat","Al-Mulk 40 ayat, An-Naba’ 30 ayat, Al-Buruj 22 ayat","Al-Mulk 30 ayat, An-Naba’ 22 ayat, Al-Buruj 40 ayat","Al-Mulk 22 ayat, An-Naba’ 40 ayat, Al-Buruj 30 ayat"],
+["Lanjutan hadits إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ وَإِنَّمَا لِكُلِّ امْرِئٍ … adalah …","مَا نَوَى","مَا عَمِلَ","مَا أَرَادَ النَّاسُ","مَا وَجَدَ"],
+["Hadits “Man kāna yu’minu billāhi wal yaumil ākhiri …” menyebut tiga perilaku sebagai tanda iman, yaitu …","berkata baik atau diam, memuliakan tetangga, dan memuliakan tamu","berpuasa sunnah, shalat malam, dan bersedekah","berkata baik atau diam, menolak tamu, dan menjaga tetangga dari jauh","menuntut ilmu, berhaji, dan berjihad"],
+["Paman Aji tidak pernah mengundang keluarga Dani, tetapi Dani tetap menyapa dan menjenguknya saat sakit. Menurut hadits tentang silaturahmi, Dani adalah …","penyambung silaturahmi sejati karena tetap menyambung walau diputus","orang yang hanya membalas kunjungan","orang yang menyambung hubungan hanya dengan kerabat kaya","orang yang berkunjung setahun sekali"],
+["Seorang jamaah rajin shalat berjamaah, tetapi mencela jamaah lain yang berbeda cara berqunut. Menurut hadits agama yang lurus lagi toleran (al-hanīfiyyatus samhah), sikap itu …","tidak sesuai, karena agama yang lurus bersifat toleran dan tidak memberatkan, walau rajin ibadah","sesuai karena rajin beribadah","sesuai karena sedang membela kebenaran","tidak penting karena ibadah bersifat individual"],
+["Di toko saat sendirian, Fauzi menemukan dompet yang jatuh dan memutuskan menyerahkannya kepada petugas. Sikap ini paling mencerminkan hadits “Ittaqillāha haitsumā kunta” karena …","ia merasa diawasi Allah di mana pun berada, meski tidak ada manusia yang melihat","ia takut dimarahi petugas","ia ingin mendapat imbalan","ia khawatir terlihat kamera"],
+["Rafi menyadari semua makhluk membutuhkan Allah dan tidak ada yang melampaui kekuatan-Nya. Dua Asmaul Husna yang paling sesuai adalah …","As-Samad dan Al-Qawiyy","Al-Quddus dan Ar-Razzaq","Al-Ghaffar dan Al-Malik","Ar-Rahman dan Ar-Rahim"],
+["Urutan kitab Allah berdasarkan masa turunnya dari yang paling awal adalah …","Taurat, Zabur, Injil, Al-Qur’an","Zabur, Taurat, Injil, Al-Qur’an","Taurat, Injil, Zabur, Al-Qur’an","Injil, Taurat, Zabur, Al-Qur’an"],
+["Perhatikan pernyataan: (1) alam barzakh dimulai sejak seseorang meninggal, (2) Yaumul Ba’ats terjadi sebelum alam barzakh, (3) Yaumul Hisab adalah hari perhitungan amal, (4) Yaumul Mahsyar adalah hari dikumpulkannya seluruh manusia. Pernyataan yang benar adalah …","(1), (3), dan (4)","(1), (2), dan (3)","(2), (3), dan (4)","(1), (2), dan (4)"],
+["Pak Ali bersyukur ketika dagangannya untung besar dan bersabar ketika rugi. Sikap itu sesuai iman kepada qada dan qadar karena …","ia memandang untung dan rugi sebagai ketentuan Allah yang disikapi dengan syukur dan sabar, tanpa berhenti berusaha","ia menganggap untung semata hasil kemampuannya","ia menyerah ketika rugi","ia menyalahkan pelanggan"],
+["Pasangan perbuatan dan istilah yang tepat adalah …","percaya gerhana terjadi karena raksasa menelan bulan – khurafat","pamer ibadah agar dipuji – nifaq","berpura-pura beriman padahal ingkar – riya’","memohon pertolongan hanya kepada Allah – syirik"],
+["Ghani (1) tetap shalat tepat waktu meski asyik bermain, (2) menolak ajakan mencontek, dan (3) tetap tenang saat sepedanya hilang. Jenis kesabaran Ghani pada (1), (2), (3) berturut-turut adalah …","sabar dalam ketaatan, sabar menjauhi maksiat, sabar menghadapi musibah","sabar menghadapi musibah, sabar dalam ketaatan, sabar menjauhi maksiat","sabar menjauhi maksiat, sabar menghadapi musibah, sabar dalam ketaatan","sabar dalam ketaatan, sabar menghadapi musibah, sabar menjauhi maksiat"],
+["Fira mendapat hadiah. Ia (1) meyakini itu karunia Allah, (2) mengucap Alhamdulillah, dan (3) membagikan sebagian kepada yang membutuhkan. Bentuk syukur (1), (2), (3) berturut-turut adalah …","dengan hati, lisan, dan perbuatan","dengan lisan, hati, dan perbuatan","dengan perbuatan, hati, dan lisan","dengan hati, perbuatan, dan lisan"],
+["Guru salah menjumlah nilai ulangan Rafi sehingga tertulis 80, padahal seharusnya 70. Sikap jujur yang tepat adalah …","melapor kepada guru bahwa ada kesalahan hitung","diam karena menguntungkan","memberi tahu teman agar ikut diuntungkan","menunggu sampai ada yang mengetahui"],
+["Perbuatan yang bukan termasuk ghibah adalah …","menasihati teman secara langsung dan santun tentang kesalahannya","menceritakan kekurangan teman yang benar adanya kepada orang lain","membahas kebiasaan buruk teman bersama kelompok","menertawakan kekurangan teman di belakangnya"],
+["Hadits menganjurkan menanam bibit pohon walau kiamat esok hari. Pesan yang paling tepat adalah …","menanam dan merawat tumbuhan adalah amal bernilai walau tidak sempat menikmati hasilnya","menanam hanya jika hasilnya segera dinikmati","menanam hanya untuk kepentingan pribadi","menunda menanam sampai kiamat tiba"],
+["Ketika Nabi Ibrahim menyampaikan perintah penyembelihan, Nabi Ismail menjawab bahwa ia akan didapati termasuk orang yang sabar, insya Allah. Sikap Ismail menunjukkan …","sabar dan taat disertai kerendahan hati dengan menyandarkan kepada Allah","taat karena takut kepada ayah","taat tanpa menyebut Allah","menunda perintah sampai yakin"],
+["Perhatikan pernyataan: (1) wahyu pertama turun saat Nabi berusia 40 tahun, (2) dakwah sembunyi-sembunyi berlangsung sekitar tiga tahun, (3) Isra’ Mi‘raj terjadi setelah hijrah ke Madinah, (4) hijrah ke Habasyah terjadi sebelum hijrah ke Madinah. Pernyataan yang benar adalah …","(1), (2), dan (4)","(1), (2), dan (3)","(2), (3), dan (4)","(1), (3), dan (4)"],
+["Saat Fathu Makkah, Rasulullah saw. berkata kepada penduduk Makkah, “Pergilah, kalian bebas.” Makna strategis sikap itu adalah …","membangun perdamaian dengan memaafkan sehingga banyak yang masuk Islam dengan sukarela dan tanpa pertumpahan darah","menunjukkan kelemahan kaum muslimin","mempersiapkan serangan berikutnya","meminta tebusan harta"],
+["Pasangan khalifah dan peristiwanya yang benar adalah …","Umar bin Khattab: menetapkan kalender Hijriyah","Abu Bakar: membeli sumur Raumah","Utsman bin Affan: tidur di tempat tidur Nabi saat hijrah","Ali bin Abi Thalib: menghimpun Al-Qur’an pertama kali"],
+["Muhammadiyah didirikan K.H. Ahmad Dahlan di Kauman, Yogyakarta, pada …","18 November 1912 (8 Dzulhijjah 1330 H)","18 November 1917","8 Muharram 1330 H","19 Mei 1917"]
+];
+const P7=[
+["Pada QS. At-Thariq: 6–7, kata dāfiq, shulb, dan tarā’ib berturut-turut berarti …","terpancar, tulang punggung, tulang dada","terpancar, tulang dada, tulang punggung","mengalir pelan, tulang punggung, tulang dada","terpancar, tulang rusuk, tulang kaki"],
+["Kata atsqālahā pada QS. Az-Zalzalah: 2, “wa akhrajatil ardhu atsqālahā”, berarti …","beban-beban berat (isi) yang dikeluarkan bumi","keindahan-keindahan bumi","air dan hujan yang turun","tumbuh-tumbuhan bumi"],
+["Pada QS. Al-A‘la: 14–15, “tazakkā”, “dzakara”, dan “shallā” berturut-turut berarti …","menyucikan diri, menyebut nama Tuhannya, lalu shalat","bersedekah, membaca, lalu berpuasa","berpuasa, menyebut nama Tuhannya, lalu berhaji","menyucikan diri, melupakan nama Tuhannya, lalu shalat"],
+["Susunan yang benar dari kata acak خَيْرًا – يَرَهُ – فَمَنْ – ذَرَّةٍ – يَعْمَلْ – مِثْقَالَ (QS. Az-Zalzalah: 7) adalah …","فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ","فَمَنْ يَعْمَلْ ذَرَّةٍ مِثْقَالَ خَيْرًا يَرَهُ","فَمَنْ مِثْقَالَ يَعْمَلْ ذَرَّةٍ خَيْرًا يَرَهُ","فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ يَرَهُ خَيْرًا"],
+["Setelah ayat terakhir QS. Az-Zalzalah, وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ, ayat pertama surah berikutnya dalam mushaf adalah …","Al-‘Adiyat: وَالْعَادِيَاتِ ضَبْحًا","Al-Qari‘ah: الْقَارِعَةُ","At-Takatsur: أَلْهَاكُمُ التَّكَاثُرُ","Al-Bayyinah: لَمْ يَكُنِ الَّذِينَ كَفَرُوا"],
+["Nun sukun pada kata مَنْ bertemu huruf ت pada تَزَكَّى (QS. Al-A‘la: 14). Hukum tajwidnya adalah …","ikhfa’ haqiqi","izhar halqi","idgham bighunnah","iqlab"],
+["Manusia keluar dari kubur dalam keadaan asytātā (terpisah-pisah) “liyaraw a‘mālahum” (QS. Az-Zalzalah: 6). Hikmah utamanya adalah …","agar setiap orang diperlihatkan balasan amalnya sendiri secara adil","agar mereka dapat saling menutupi amal","agar kelompok menentukan nasib anggotanya","agar Allah baru mengetahui amal mereka"],
+["Perhatikan pernyataan tentang QS. Al-Mulk: 15: (1) bumi dijadikan mudah bagi manusia, (2) manusia diperintah berjalan di segala penjurunya, (3) manusia diperintah makan dari rezeki-Nya, (4) manusia bebas memanfaatkan bumi tanpa dimintai pertanggungjawaban. Pernyataan yang sesuai ayat adalah …","(1), (2), dan (3)","(1), (2), dan (4)","(2), (3), dan (4)","(1), (3), dan (4)"],
+["Ani (musafir yang menempuh perjalanan jauh), Budi (sehat dan menetap), dan Citra (sakit demam tinggi) bertemu di bulan Ramadhan. Menurut QS. Al-Baqarah: 185, yang boleh tidak berpuasa dan wajib menggantinya di hari lain adalah …","Ani dan Citra","Budi saja","Ani saja","Budi dan Citra"],
+["Perhatikan: (1) Al-Buruj surah ke-85 dengan 22 ayat, (2) At-Thariq surah ke-86 dengan 17 ayat, (3) Al-A‘la surah ke-87 dengan 19 ayat, (4) An-Naba’ surah ke-79 dengan 40 ayat. Pernyataan yang benar adalah …","(1), (2), dan (3)","(1), (2), dan (4)","(2), (3), dan (4)","(1), (3), dan (4)"],
+["Lanjutan hadits صَلَاةُ الْجَمَاعَةِ تَفْضُلُ صَلَاةَ الْفَذِّ بِسَبْعٍ وَعِشْرِينَ … adalah …","دَرَجَةً","مَرَّةً","رَكْعَةً","سَنَةً"],
+["Kata syathr dalam hadits “Ath-thuhūru syathrul īmān” berarti …","separuh (bagian penting)","syarat","tanda","pintu"],
+["Hadits “Ittaqillāha haitsumā kunta” berpesan tiga hal: bertakwa di mana pun berada, …, dan …","mengikuti keburukan dengan kebaikan, serta bergaul dengan akhlak yang baik","mengikuti keburukan dengan keburukan, serta bergaul dengan akhlak yang baik","menyembunyikan keburukan, serta menjauhi manusia","memperbanyak harta, serta bergaul dengan orang kaya"],
+["Hana tidak lolos seleksi, sedangkan sahabatnya, Tia, lolos. Hana ikut senang dan membantu Tia berlatih. Sikap Hana sesuai hadits “Lā yu’minu ahadukum hattā yuhibba li’akhīhi mā yuhibbu linafsih” karena …","ia mencintai kebaikan bagi saudaranya sebagaimana bagi dirinya sendiri","ia mencintai harta saudaranya","ia mengutamakan kepentingan diri sendiri","ia bersaing dengan saudaranya"],
+["Makna kata al-hanīfiyyah dan as-samhah pada hadits tentang agama yang dicintai Allah berturut-turut adalah …","lurus (condong kepada kebenaran) dan lapang atau toleran","keras dan lapang","lurus dan kaku","longgar dan keras"],
+["Perbedaan yang paling tepat antara Ar-Rahman dan Ar-Rahim adalah …","Ar-Rahman: kasih sayang luas bagi seluruh makhluk di dunia; Ar-Rahim: kasih sayang khusus bagi orang beriman","Ar-Rahman: kasih sayang khusus bagi orang beriman; Ar-Rahim: kasih sayang luas bagi seluruh makhluk","keduanya tidak berbeda sama sekali","Ar-Rahman: pengampun; Ar-Rahim: pemberi rezeki"],
+["Pasangan tiga malaikat dan tugasnya berikut yang seluruhnya benar adalah …","Raqib dan Atid mencatat amal; Munkar dan Nakir menanyai di kubur; Ridwan menjaga surga","Raqib dan Atid menanyai di kubur; Munkar dan Nakir mencatat amal; Ridwan menjaga surga","Raqib dan Atid mencatat amal; Munkar dan Nakir menanyai di kubur; Ridwan menjaga neraka","Raqib dan Atid menjaga surga; Munkar dan Nakir mencatat amal; Ridwan menanyai di kubur"],
+["Urutan peristiwa hari akhir yang benar adalah …","kiamat (tiupan pertama), Yaumul Ba’ats, Yaumul Mahsyar, Yaumul Hisab","Yaumul Ba’ats, kiamat, Yaumul Hisab, Yaumul Mahsyar","kiamat, Yaumul Hisab, Yaumul Mahsyar, Yaumul Ba’ats","Yaumul Mahsyar, kiamat, Yaumul Ba’ats, Yaumul Hisab"],
+["Dina berkata, “Allah sudah tahu aku akan mencontek, jadi itu bukan salahku.” Tanggapan yang tepat adalah …","pengetahuan Allah tidak memaksa; Dina tetap bertanggung jawab atas pilihannya","benar, karena Allah menghendaki kecurangan","benar, karena semuanya sudah dipaksakan","tidak perlu ditanggapi karena takdir tidak dapat dibahas"],
+["Perhatikan: (1) bersumpah dengan nama selain Allah, (2) meyakini jimat memiliki kekuatan sendiri, (3) berdoa kepada kuburan agar menghilangkan penyakit, (4) berobat sambil berdoa kepada Allah. Perbuatan yang termasuk syirik adalah …","(1), (2), dan (3)","(1), (2), dan (4)","(2), (3), dan (4)","(1), (3), dan (4)"],
+["Putri menang lomba dan berkata, “Aku menang karena aku paling pintar,” lalu meremehkan temannya. Sifat yang perlu diperbaiki dan penggantinya adalah …","ujub (bangga diri), diganti syukur dan rendah hati karena kemenangan adalah karunia Allah","riya’, diganti sabar","tamak, diganti tawakal","iri hati, diganti istiqamah"],
+["Hadits menyebut amal yang paling dicintai Allah adalah yang terus-menerus walau sedikit. Contoh yang paling sesuai adalah …","membaca satu halaman Al-Qur’an setiap hari tanpa putus","membaca satu juz dalam sehari lalu berhenti sebulan","berpuasa Senin–Kamis hanya saat bersemangat","bersedekah besar sekali lalu tidak pernah lagi"],
+["Saat guru menjelaskan dan Rafi belum paham, sikap yang paling sesuai adab menuntut ilmu adalah …","menunggu guru selesai, mengangkat tangan, lalu bertanya dengan sopan","memotong penjelasan agar cepat paham","diam dan pura-pura paham","bertanya kepada teman sambil mengobrol"],
+["Sebuah video singkat memperlihatkan seorang guru memarahi murid tanpa penjelasan, lalu banyak komentar menghujat. Sikap yang paling sesuai budaya tabayyun adalah …","menahan diri berkomentar dan mencari konteks lengkap sebelum menilai","ikut menghujat agar terlihat solider","membagikan video itu ke grup","menilai hanya dari potongan video"],
+["Hadits mengisahkan seorang perempuan disiksa karena kucing yang dikurungnya tanpa diberi makan dan minum. Sikap pemilik hewan peliharaan yang tepat adalah …","menyediakan makan, minum, dan tempat yang layak, termasuk saat ditinggal bepergian","cukup memberi makan sebulan sekali","melepas hewan sembarangan di jalan","memeliharanya hanya saat masih lucu"],
+["Terkepung antara pasukan Fir’aun dan laut, kaum Musa berkata, “Kita pasti tersusul.” Musa menjawab, “Sekali-kali tidak, Tuhanku bersamaku dan akan memberi petunjuk.” Sikap ini menunjukkan …","tawakal dan keyakinan penuh bahwa pertolongan Allah dekat","putus asa","kesombongan","takut menghadapi musuh"],
+["Urutan perjalanan Isra’ Mi‘raj yang benar adalah …","Masjidil Haram, Masjidil Aqsha, Sidratul Muntaha","Masjidil Aqsha, Masjidil Haram, Sidratul Muntaha","Masjidil Haram, Sidratul Muntaha, Masjidil Aqsha","Sidratul Muntaha, Masjidil Aqsha, Masjidil Haram"],
+["Tokoh dan perannya dalam peristiwa hijrah yang benar adalah …","Asma’ binti Abu Bakar: membawakan bekal makanan ke Gua Tsur","Ali bin Abi Thalib: menemani Nabi di Gua Tsur","Abu Bakar: tidur di tempat tidur Nabi","Umar bin Khattab: menunjukkan jalan"],
+["Setelah wafatnya Rasulullah saw., Abu Bakar berpidato bahwa barang siapa menyembah Muhammad, sesungguhnya Muhammad telah wafat, dan barang siapa menyembah Allah, sesungguhnya Allah Maha Hidup. Pidato itu menegaskan …","yang disembah adalah Allah yang Maha Hidup, sedangkan Muhammad adalah utusan yang dapat wafat","Muhammad tidak wafat","umat harus berhenti berdakwah","kepemimpinan hanya untuk keluarga Nabi"],
+["K.H. Ahmad Dahlan semasa kecil bernama …, sedangkan Nyai Walidah bernama kecil …","Muhammad Darwis; Siti Walidah","Muhammad Hasyim; Siti Aisyah","Muhammad Darwis; Siti Khadijah","Ahmad Zuhdi; Siti Walidah"]
+];
+const P8=[
+["Kata ad-dīn pada QS. Al-Fatihah: 4 (“Māliki yaumid-dīn”) dan pada QS. Al-Kafirun: 6 (“Lakum dīnukum wa liya dīn”) berturut-turut berarti …","pembalasan; agama","agama; pembalasan","pembalasan; pembalasan","agama; agama"],
+["Pada QS. An-Naba’: 9–11, kata subāt, libās, dan ma‘āsy berturut-turut berarti …","istirahat, pakaian (penutup), waktu mencari penghidupan","mencari nafkah, pakaian, istirahat","istirahat, cahaya, waktu bermain","kegelapan, pakaian, waktu mencari penghidupan"],
+["QS. Al-A‘la: 4–5 menggambarkan al-mar‘ā menjadi ghutsā’an aḥwā. Makna perubahan itu adalah …","rerumputan hijau menjadi kering kehitam-hitaman","rerumputan kering menjadi hijau","bunga menjadi buah","air menjadi awan"],
+["Susunan yang benar dari kata acak الْخَنَّاسِ – الْوَسْوَاسِ – شَرِّ – مِنْ (QS. An-Nas: 4) adalah …","مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ","مِنْ شَرِّ الْخَنَّاسِ الْوَسْوَاسِ","شَرِّ مِنْ الْوَسْوَاسِ الْخَنَّاسِ","مِنْ الْوَسْوَاسِ شَرِّ الْخَنَّاسِ"],
+["Lanjutan kalimat الَّذِي خَلَقَ سَبْعَ سَمَاوَاتٍ طِبَاقًا (QS. Al-Mulk: 3) adalah …","مَا تَرَى فِي خَلْقِ الرَّحْمَنِ مِنْ تَفَاوُتٍ","فَارْجِعِ الْبَصَرَ هَلْ تَرَى مِنْ فُطُورٍ","ثُمَّ ارْجِعِ الْبَصَرَ كَرَّتَيْنِ","وَلَقَدْ زَيَّنَّا السَّمَاءَ الدُّنْيَا"],
+["Jika berhenti (waqaf) pada kata الْبُرُوجِ (QS. Al-Buruj: 1), huruf jim di akhir kata mendapat hukum …","qalqalah kubra","qalqalah sughra","idgham bighunnah","ikhfa’ syafawi"],
+["Rio bermain gim lima jam sehari dan belajar hanya setengah jam. Setelah memahami “wal ‘ashr”, langkah terbaiknya adalah …","mengatur ulang waktu, membatasi gim, memperbanyak hal bermanfaat, dan mengajak teman melakukan hal serupa","berhenti dari semua hiburan","menunggu libur untuk belajar","membiarkan karena waktu bisa diulang"],
+["QS. Al-Mulk: 15 ditutup dengan “wa ilaihin nusyūr” (dan hanya kepada-Nya kamu dibangkitkan). Kaitannya dengan pemanfaatan bumi adalah …","pemanfaatan bumi harus dilakukan dengan sadar bahwa semua perbuatan akan dipertanggungjawabkan","bumi hanya boleh dimanfaatkan setelah hari kebangkitan","kebangkitan tidak berkaitan dengan perilaku di bumi","manusia tidak perlu mencari rezeki karena akan dibangkitkan"],
+["Sekolah merancang program Ramadhan. Program yang paling sesuai makna Syahrul Qur’an dan “hudan linnās” (QS. Al-Baqarah: 185) adalah …","tadarus yang disertai kajian makna dan aksi nyata berbagi","lomba kecepatan membaca tanpa memahami","pesantren kilat yang hanya menghitung jumlah hafalan","mengurangi pelajaran Al-Qur’an agar fokus berpuasa"],
+["Perhatikan pernyataan tentang QS. Al-Mulk: (1) surah ke-67, (2) berjumlah 30 ayat, (3) Makkiyyah, (4) memuat perintah zakat fitrah. Pernyataan yang benar adalah …","(1), (2), dan (3)","(1), (2), dan (4)","(2), (3), dan (4)","(1), (3), dan (4)"],
+["Lanjutan hadits اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ … adalah …","تَمْحُهَا","تَزِدْهَا","تَنْسَهَا","تَكْتُبْهَا"],
+["Pasangan hadits dan pesannya yang seluruhnya benar adalah …","Innamal a‘mālu binniyāt: amal dinilai dari niat; Al-kayyisu man dāna nafsah: cerdas adalah yang mengoreksi diri; Ath-thuhūru syathrul īmān: kebersihan bagian dari iman","Innamal a‘mālu binniyāt: kebersihan bagian dari iman; Al-kayyisu man dāna nafsah: cerdas adalah yang mengoreksi diri; Ath-thuhūru syathrul īmān: amal dinilai dari niat","Innamal a‘mālu binniyāt: amal dinilai dari niat; Al-kayyisu man dāna nafsah: cerdas adalah yang paling banyak harta; Ath-thuhūru syathrul īmān: kebersihan bagian dari iman","Innamal a‘mālu binniyāt: amal dinilai dari niat; Al-kayyisu man dāna nafsah: cerdas adalah yang mengoreksi diri; Ath-thuhūru syathrul īmān: menuntut ilmu itu wajib"],
+["Bu Rina kedatangan tamu saat sibuk menyiapkan acara. Sesuai hadits tentang memuliakan tamu dan berkata baik, sikap yang tepat adalah …","menyambut dengan ramah dan menjamu sesuai kemampuan","menyuruh tamu pulang karena sibuk","menyambut sambil menggerutu","pura-pura tidak di rumah"],
+["Hadits “Lā tahāsadū wa lā tabāghadū wa kūnū ‘ibādallāhi ikhwānā” melarang … dan memerintahkan …","saling dengki dan membenci; menjadi hamba Allah yang bersaudara","saling membantu; bersaing","saling menasihati; menjauh","saling berdagang; bermusuhan"],
+["Faiz shalat berjamaah Subuh, Zhuhur, dan Isya dalam sehari. Berdasarkan hadits keutamaan 27 derajat, total keutamaan derajat dari tiga shalat itu dibanding shalat sendirian adalah …","81 derajat","27 derajat","54 derajat","135 derajat"],
+["Allah memberi karunia berupa hidayah, anak saleh, dan kekuasaan tanpa meminta imbalan. Asmaul Husna yang paling menonjol adalah …","Al-Wahhab","Al-Qawiyy","Al-Malik","As-Samad"],
+["Sebelum menjadi rasul, Muhammad dijuluki Al-Amin. Sifat wajib rasul yang paling sesuai dengan julukan itu adalah …","amanah","tabligh","fathanah","shiddiq"],
+["Perhatikan pernyataan: (1) Yaumul Hisab adalah hari perhitungan amal, (2) alam barzakh dimulai setelah Yaumul Hisab, (3) Yaumul Ba’ats adalah hari dibangkitkan dari kubur, (4) Yaumul Mahsyar adalah hari dikumpulkannya manusia. Pernyataan yang salah adalah …","(2)","(1)","(3)","(4)"],
+["Hubungan doa dan ikhtiar dengan qada dan qadar yang paling tepat adalah …","doa dan ikhtiar adalah perintah Allah yang harus dilakukan, sedangkan hasilnya diserahkan kepada ketetapan Allah","doa dan ikhtiar tidak perlu karena takdir sudah pasti","hasil ditentukan sepenuhnya oleh ikhtiar","doa hanya untuk menenangkan hati"],
+["Pak Anto berdoa kepada Allah dan berobat untuk anaknya yang sakit. Pak Beni memasang benda di pintu karena yakin benda itu sendiri menolak bala. Penilaian yang tepat adalah …","Pak Anto bertauhid, sedangkan Pak Beni berisiko syirik karena menggantungkan perlindungan pada benda","keduanya sama-sama syirik","keduanya bertauhid","Pak Beni lebih bertauhid karena memakai benda"],
+["Saat sepeda barunya hilang, Fadli berkata, “Innā lillāhi wa innā ilaihi rāji‘ūn.” Sikap batin yang paling sesuai ucapan itu adalah …","menyadari semua milik Allah dan akan kembali kepada-Nya sehingga bersabar","menyalahkan penjaga sepeda","berputus asa karena merasa lalai","meminta orang lain menggantinya"],
+["Ibu Rani sakit lama. Rani berkata, “Mungkin Allah mengangkat derajat dan menghapus dosa Ibu.” Sikap Rani tergolong …","husnudzon kepada Allah disertai sabar dan tetap berikhtiar mengobati","pasrah tanpa mengobati","su’udzon karena Allah membiarkan sakit","menyalahkan dokter"],
+["Orang tua Dewi sering mengulang cerita yang sama. Sesuai pesan QS. Al-Isra’: 23, sikap Dewi yang tepat adalah …","mendengarkan dengan sabar, tidak mengucapkan “ah”, dan bertutur lembut","mengeluh karena bosan","memotong pembicaraan agar cepat selesai","menghindar dari orang tua"],
+["Rudi mendengar Ali memuji Beni, tetapi ia menyampaikan kepada Beni bahwa Ali menghinanya agar mereka bertengkar. Perbuatan itu disebut …","fitnah dan namimah (adu domba)","ghibah","tabayyun","nasihat"],
+["Hadits melarang berlebih-lebihan memakai air wudhu walau di sungai yang mengalir. Pelajaran terkait lingkungan adalah …","menghemat sumber daya alam, termasuk air, walau jumlahnya melimpah","air yang banyak boleh dihamburkan","hemat air hanya saat musim kemarau","hemat hanya untuk air minum"],
+["Nabi Ibrahim menghancurkan berhala kecuali yang terbesar, lalu berkata agar kaumnya bertanya kepada berhala itu jika bisa berbicara. Tujuan utamanya adalah …","menyadarkan kaumnya bahwa berhala tidak berdaya sehingga tidak layak disembah","menuduh berhala terbesar bersalah","menakut-nakuti kaumnya","menyombongkan diri"],
+["Selama pemboikotan Bani Hasyim di Syi‘ib Abu Thalib (sekitar tiga tahun), sikap Rasulullah saw. dan pengikutnya adalah …","bersabar dan tetap berpegang pada Islam meski kekurangan makanan","membalas dengan perang","meninggalkan Islam","seluruhnya pindah ke Habasyah"],
+["Isi pokok Piagam Madinah yang paling tepat adalah …","persamaan hak dan kewajiban warga, kebebasan beragama, dan kewajiban bersama mempertahankan Madinah","kewajiban semua warga memeluk Islam","hak istimewa hanya bagi kaum Muhajirin","larangan berdagang bagi non-muslim"],
+["Julukan dan alasannya yang benar adalah …","Utsman bin Affan: Dzun Nurain karena menikahi dua putri Rasulullah saw.","Abu Bakar: Al-Faruq karena tegas membedakan haq dan batil","Umar bin Khattab: Ash-Shiddiq karena membenarkan Isra’ Mi‘raj","Ali bin Abi Thalib: Dzun Nurain karena sangat dermawan"],
+["K.H. Ahmad Dahlan meluruskan arah kiblat Masjid Agung Kauman, Yogyakarta. Hal itu menunjukkan semangat pembaruan yang …","berdasar ilmu (falak) dan dalil, disampaikan dengan dakwah santun","menolak semua tradisi","tanpa dalil","dilakukan dengan paksaan"]
+];
+const P9=[
+["Terjemahan kalimat الْكِتَابُ عَلَى الْمَكْتَبِ وَالْقَلَمُ تَحْتَ الْكُرْسِيِّ adalah …","Buku di atas meja dan pena di bawah kursi","Buku di bawah meja dan pena di atas kursi","Buku di atas kursi dan pena di bawah meja","Buku di dalam tas dan pena di atas meja"],
+["Perhatikan teks: فِي الصَّبَاحِ ذَهَبَتْ فَاطِمَةُ إِلَى الْمَدْرَسَةِ مَعَ أُخْتِهَا، وَبَعْدَ الظُّهْرِ ذَهَبَتَا إِلَى الْمَكْتَبَةِ. Pihak yang pergi ke perpustakaan setelah Zuhur dan tujuan pagi harinya adalah …","Fatimah dan saudarinya; pagi hari ke sekolah","Fatimah saja; pagi hari ke perpustakaan","Fatimah dan ibunya; pagi hari ke pasar","saudari Fatimah saja; pagi hari ke masjid"],
+["Kata hadākum pada QS. Al-Baqarah: 185 berasal dari akar kata yang sama dengan …","hudan (petunjuk)","yusra (kemudahan)","syahr (bulan)","‘iddah (bilangan)"],
+["Hukum bacaan mad pada huruf alif dalam kata الضَّالِّينَ (وَلَا الضَّالِّينَ, QS. Al-Fatihah: 7) adalah …","mad lazim kilmi mutsaqqal (6 harakat)","mad thabi’i (2 harakat)","mad wajib muttashil (4–5 harakat)","mad layyin"],
+["Susunan yang benar dari kata acak الْأَنْهَارُ – تَحْتِهَا – مِنْ – تَجْرِي – جَنَّاتٌ – لَهُمْ (QS. Al-Buruj: 11) adalah …","لَهُمْ جَنَّاتٌ تَجْرِي مِنْ تَحْتِهَا الْأَنْهَارُ","لَهُمْ جَنَّاتٌ مِنْ تَحْتِهَا تَجْرِي الْأَنْهَارُ","جَنَّاتٌ لَهُمْ تَجْرِي مِنْ تَحْتِهَا الْأَنْهَارُ","لَهُمْ تَجْرِي جَنَّاتٌ مِنْ تَحْتِهَا الْأَنْهَارُ"],
+["Pasangan surah yang jumlah ayatnya sama adalah …","At-Takatsur dan Az-Zalzalah (sama-sama 8 ayat)","Al-A‘la dan At-Thariq","Al-Buruj dan Al-Mulk","An-Naba’ dan Al-Mulk"],
+["Hadits menyebut, “Jangan meremehkan kebaikan sekecil apa pun, walau menemui saudaramu dengan wajah ceria.” Penerapan yang sejalan dengan QS. Az-Zalzalah: 7–8 adalah …","tersenyum dan menyapa teman dengan ramah dianggap amal yang tidak sia-sia","kebaikan kecil boleh ditinggalkan","hanya sedekah besar yang bernilai","tersenyum hanya bernilai jika dipuji"],
+["Perhatikan: (1) beriman, (2) berilmu, (3) berpangkat, (4) berharta. Menurut QS. Al-Mujadilah: 11, orang yang diangkat derajatnya oleh Allah adalah yang memiliki …","(1) dan (2)","(2) dan (3)","(3) dan (4)","(1) dan (4)"],
+["Kata innāmā (sesungguhnya hanya) di awal QS. At-Taubah: 60 menunjukkan bahwa zakat …","hanya untuk delapan golongan yang disebutkan","untuk semua orang","boleh untuk siapa saja asal ikhlas","lebih utama untuk pengurus saja"],
+["Urutan kandungan QS. Al-‘Asr yang benar adalah …","sumpah dengan waktu, manusia dalam kerugian, pengecualian orang beriman dan beramal saleh, saling menasihati kebenaran dan kesabaran","manusia dalam kerugian, sumpah dengan waktu, saling menasihati, pengecualian orang beriman","pengecualian orang beriman, sumpah dengan waktu, manusia dalam kerugian, saling menasihati","saling menasihati, sumpah dengan waktu, pengecualian orang beriman, manusia dalam kerugian"],
+["Kata dāna nafsahu pada hadits “Al-kayyisu man dāna nafsah” berarti …","menghisab (menundukkan) dirinya sendiri","menyalahkan dirinya","memuji dirinya","menjual dirinya"],
+["Hadits menyebut Jibril terus berwasiat tentang tetangga sampai Nabi mengira tetangga akan mendapat warisan. Pelajaran yang paling tepat adalah …","hak tetangga sangat besar sehingga harus dihormati dan dibantu","tetangga berhak atas harta waris","tetangga lebih utama daripada keluarga dalam segala hal","hanya tetangga muslim yang perlu dihormati"],
+["Menurut hadits, menyebut keburukan saudaranya yang memang ada padanya disebut ghibah, sedangkan jika keburukan itu tidak ada padanya disebut …","buhtan (fitnah)","tabayyun","nasihat","husnudzon"],
+["Hadits niat berawal dari kisah hijrah. Orang yang berhijrah karena urusan dunia atau perempuan …","hanya mendapat apa yang diniatkannya dan tidak bernilai ibadah","hijrahnya tetap bernilai ibadah penuh","hijrahnya sama dengan hijrah karena Allah","hijrahnya diterima karena sampai ke Madinah"],
+["Rasulullah saw. membiarkan seorang Badui selesai buang air kecil di masjid, lalu menyuruh menyiram bekasnya dengan air. Sikap dakwah yang dapat diambil adalah …","membina dengan lembut dan memperbaiki, bukan menghardik","menghardik agar jera","membiarkan tanpa nasihat","menghukum dengan berat"],
+["Ayat Kursi menyebut “al-ḥayyul qayyūm”. Makna Al-Qayyum adalah …","Maha Berdiri Sendiri dan terus mengurus seluruh makhluk-Nya","Maha Mengampuni dosa","Maha Memberi karunia tanpa balasan","Maha Kuat memaksa"],
+["Pasangan kitab, nabi penerimanya, dan status Ulul Azmi yang benar adalah …","Taurat – Musa (Ulul Azmi); Zabur – Daud (bukan Ulul Azmi)","Injil – Isa (bukan Ulul Azmi); Taurat – Musa (Ulul Azmi)","Zabur – Daud (Ulul Azmi); Injil – Isa (Ulul Azmi)","Taurat – Musa (bukan Ulul Azmi); Zabur – Daud (bukan Ulul Azmi)"],
+["Menurut hadits, amal pertama yang dihisab pada hari kiamat adalah …","shalat","puasa","zakat","sedekah"],
+["Ayah Sinta wafat setelah berobat dan didoakan. Sinta berkata, “Kami sudah berikhtiar, ajal di tangan Allah.” Sikap yang tepat adalah …","ridha menerima ketetapan Allah setelah berikhtiar, tanpa menyalahkan siapa pun","menyalahkan dokter","menyesal berkepanjangan karena merasa bisa mencegahnya","menolak kenyataan"],
+["Pernyataan yang tepat tentang takhayul dan khurafat adalah …","takhayul: kepercayaan tanpa dasar tentang pembawa untung atau sial; khurafat: cerita atau kepercayaan palsu yang dikaitkan dengan agama atau hal gaib","takhayul: cerita palsu yang dikaitkan dengan agama; khurafat: kepercayaan tanpa dasar tentang untung atau sial","keduanya bagian dari tauhid","takhayul: ibadah sunnah; khurafat: ibadah wajib"],
+["Hadits “I‘qilhā wa tawakkal” (ikatlah untamu, lalu bertawakallah) mengajarkan …","berikhtiar semaksimal mungkin lebih dahulu, lalu berserah kepada Allah","berserah tanpa berusaha","berusaha tanpa berserah","menunggu keajaiban"],
+["Pada ayat “Inna alladzīna qālū rabbunāllāhu tsummastaqāmū”, urutan yang tepat adalah …","mengikrarkan Allah sebagai Tuhan, kemudian teguh (istiqamah) di jalan-Nya","teguh lebih dulu, baru bertauhid","bertauhid tanpa perlu teguh","beramal tanpa mengikrarkan"],
+["Penjual memberi Rina kembalian lebih Rp20.000. Sikap amanah dan jujur yang tepat adalah …","mengembalikan kelebihannya kepada penjual","menyimpannya karena dianggap rezeki","menunggu penjual menyadarinya","membagikannya kepada teman"],
+["Teman non-muslim mengajak Dani ikut beribadah menurut agamanya. Sikap toleran sesuai QS. Al-Kafirun: 6 adalah …","menolak dengan sopan karena ibadah menurut agama masing-masing, tetapi tetap menjaga pertemanan","ikut beribadah agar tidak tersinggung","memutus pertemanan","mengejek ibadahnya"],
+["Abu Bakar berpesan kepada pasukan agar tidak menebang pohon berbuah dan tidak menyembelih hewan kecuali untuk dimakan. Pesan ini menunjukkan …","kepedulian terhadap lingkungan dan hewan bahkan dalam kondisi perang","perang menghalalkan perusakan","pohon hanya penting bagi penduduk setempat","hewan boleh dibunuh bebas"],
+["Nabi Isa as. berbicara sejak bayi membela ibunya, Maryam, dari tuduhan (QS. Maryam: 29–30). Hikmah utamanya adalah …","pertolongan Allah datang kepada orang yang dituduh zalim dan bersabar","setiap bayi bisa berbicara sejak lahir","Maryam menolak menjawab karena marah","Isa menyombongkan mukjizatnya"],
+["Sebelum berdakwah terang-terangan di Bukit Shafa, Rasulullah saw. bertanya apakah mereka percaya bila beliau mengabarkan bahaya di balik bukit, dan mereka menjawab percaya. Hal ini menunjukkan …","kejujuran beliau diakui sehingga menjadi modal dakwah","Quraisy langsung beriman","dakwah dilakukan dengan paksaan","beliau menyembunyikan ajarannya"],
+["Urutan peristiwa dari yang paling awal: (1) Hijrah, (2) Perang Badar, (3) Fathu Makkah, (4) Perang Uhud. Urutan yang benar adalah …","(1), (2), (4), (3)","(1), (4), (2), (3)","(1), (2), (3), (4)","(2), (1), (4), (3)"],
+["Dalam persiapan Perang Tabuk, Abu Bakar menyumbangkan seluruh hartanya dan Umar separuh hartanya. Kesimpulan yang tepat adalah …","keduanya teladan berinfak, dengan tingkat pengorbanan sesuai keyakinan dan kekuatan iman masing-masing","Umar kurang ikhlas karena memberi separuh","Abu Bakar berlebihan dan tidak sesuai syariat","hanya Abu Bakar yang berinfak karena Allah"],
+["Ketua pertama ‘Aisyiyah (1917) adalah …","Siti Bariyah","Siti Walidah","Siti Munjiyah","Siti Hayinah"]
+];
+const P10=[
+["Pada QS. At-Thariq: 1–3, kata ath-thāriq dan an-najmuts-tsāqib berturut-turut berarti …","yang datang di malam hari; bintang yang cahayanya menembus","yang datang di siang hari; bintang yang redup","yang pergi di malam hari; bintang yang jatuh","pelita rumah; bintang yang padam"],
+["Terjemahan kalimat تَجْلِسُ أُمِّي فِي الْمَطْبَخِ وَيَقْرَأُ أَبِي الْجَرِيدَةَ فِي الْغُرْفَةِ adalah …","Ibuku duduk di dapur dan ayahku membaca koran di kamar","Ibuku memasak di kamar dan ayahku membaca koran di dapur","Ibuku membaca koran di dapur dan ayahku duduk di kamar","Ayahku duduk di dapur dan ibuku membaca koran di kamar"],
+["Kata liyabluwakum pada QS. Al-Mulk: 2 berarti …","untuk menguji kamu","untuk menolongmu","untuk menghukummu","untuk menghiburmu"],
+["Lanjutan ayat كَلَّا لَوْ تَعْلَمُونَ عِلْمَ الْيَقِينِ (QS. At-Takatsur: 5) adalah …","لَتَرَوُنَّ الْجَحِيمَ","ثُمَّ لَتَرَوُنَّهَا عَيْنَ الْيَقِينِ","ثُمَّ لَتُسْأَلُنَّ يَوْمَئِذٍ عَنِ النَّعِيمِ","حَتَّى زُرْتُمُ الْمَقَابِرَ"],
+["Ayat QS. Al-Buruj yang diacak: (1) وَشَاهِدٍ وَمَشْهُودٍ (2) وَالسَّمَاءِ ذَاتِ الْبُرُوجِ (3) وَالْيَوْمِ الْمَوْعُودِ. Urutan yang benar adalah …","2 – 3 – 1","2 – 1 – 3","3 – 2 – 1","1 – 2 – 3"],
+["Mim sukun pada kata مِنْهُمْ bertemu hamzah pada إِلَّا (وَمَا نَقَمُوا مِنْهُمْ إِلَّا أَنْ يُؤْمِنُوا, QS. Al-Buruj: 8). Hukum bacaannya adalah …","izhar syafawi","ikhfa’ syafawi","idgham mimi (mutamatsilain)","iqlab"],
+["Kata ahsanu ‘amalā (terbaik amalnya) pada QS. Al-Mulk: 2 mengajarkan bahwa yang dinilai Allah adalah …","kualitas amal, yaitu ikhlas dan benar caranya, bukan sekadar banyaknya","jumlah amal saja","pujian orang terhadap amal","lamanya hidup"],
+["QS. Al-A‘la: 16–17 menyindir manusia yang lebih mengutamakan kehidupan dunia, padahal akhirat lebih baik dan kekal. Sikap yang paling selaras adalah …","memanfaatkan dunia sebagai bekal akhirat tanpa melupakan urusan dunia","meninggalkan dunia sepenuhnya","mengejar dunia lebih dulu, akhirat belakangan","menganggap akhirat tidak penting"],
+["Pertanyaan manusia “mā lahā?” (apa yang terjadi pada bumi?) dalam QS. Az-Zalzalah: 3 menunjukkan …","manusia terkejut dan menyadari dahsyatnya hari kiamat","manusia sama sekali tidak percaya kiamat","manusia sudah tahu semua rinciannya","manusia tidak peduli pada bumi"],
+["Seorang musafir yang kehabisan bekal (ibnus sabīl) dalam QS. At-Taubah: 60 berhak menerima zakat walau di kampungnya ia kaya. Alasannya adalah …","kebutuhannya saat itu mendesak karena terputus dari hartanya","karena ia seorang pelajar","karena ia sedang berwisata","karena zakat boleh untuk siapa pun yang bepergian"],
+["Lanjutan hadits مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ … adalah …","لِيَصْمُتْ","لِيَنَمْ","لِيَضْحَكْ","لِيَهْرُبْ"],
+["Hadits “Man salaka tharīqan yaltamisu fīhi ‘ilman sahhalallāhu lahū bihī tharīqan ilal jannah” mengandung pesan …","setiap usaha menuntut ilmu dengan niat baik dimudahkan Allah menuju surga","ilmu hanya untuk mencari pekerjaan","jalan ke surga hanya lewat hafalan","ilmu tidak memerlukan perjuangan"],
+["Hadits yang menganjurkan memperbanyak kuah masakan lalu membaginya kepada tetangga menunjukkan bahwa berbagi …","tidak harus menunggu kaya, dapat dengan hal sederhana","hanya untuk orang kaya","hanya pada hari raya","hanya untuk keluarga"],
+["Sandi menduga Yoga menyembunyikan sesuatu, lalu diam-diam membuka tas Yoga untuk mencari bukti. Perbuatan Sandi melanggar hadits tentang …","larangan berprasangka dan mencari-cari kesalahan orang lain","kewajiban menuntut ilmu","keutamaan shalat berjamaah","kebersihan sebagian dari iman"],
+["Rasulullah saw. berdiri ketika jenazah seorang Yahudi lewat dan bersabda, “Bukankah ia juga manusia?” Pelajaran toleransinya adalah …","menghormati kemanusiaan siapa pun tanpa membedakan agama","ikut beribadah menurut agama lain","menyamakan semua keyakinan","menghindari semua non-muslim"],
+["Makna Ar-Razzaq (Maha Pemberi Rezeki) yang paling tepat adalah rezeki mencakup …","tidak hanya harta, tetapi juga kesehatan, ilmu, dan keluarga yang baik","hanya uang","hanya makanan","hanya pekerjaan"],
+["Malaikat yang wajib diketahui nama dan tugasnya berjumlah …","sepuluh: Jibril, Mikail, Israfil, Izrail, Munkar, Nakir, Raqib, Atid, Malik, dan Ridwan","lima","tujuh","dua belas"],
+["Seorang anak bertanya mengapa perlu ada hari pembalasan padahal Allah Maha Mengetahui. Jawaban yang tepat adalah …","agar keadilan Allah tampak nyata di hadapan semua makhluk dan setiap orang menerima balasan amalnya","agar Allah baru mengetahui amal manusia","agar manusia memilih sendiri tempatnya tanpa ukuran","agar amal buruk dihapus tanpa tobat"],
+["Ketentuan Allah yang berada di luar pilihan manusia adalah …","jenis kelamin dan tempat lahir","memilih jujur atau berbohong","memilih shalat atau meninggalkannya","memilih berusaha atau malas"],
+["Perbuatan yang termasuk syirik kecil adalah …","beramal agar dipuji manusia (riya’)","menyembah berhala","meminta kepada kuburan","menyembelih untuk jin"],
+["Dua syarat diterimanya amal ibadah adalah …","ikhlas karena Allah dan sesuai tuntunan Rasulullah saw.","banyak dan terlihat orang","dipuji dan diikuti orang lain","mudah dan cepat dikerjakan"],
+["Nikmat akal dan waktu luang disyukuri dengan …","menggunakannya untuk belajar dan berbuat baik","menggunakannya hanya untuk bersenang-senang","menyimpannya tanpa dipakai","membanggakannya kepada teman"],
+["Salah satu dari lima kesempatan dalam hadits adalah masa muda sebelum masa tua. Penerapan bagi pelajar adalah …","memanfaatkan masa belajar untuk ilmu dan ibadah","menunda belajar sampai tua","menghabiskan waktu hanya untuk bermain","menunggu sakit baru beribadah"],
+["Rafa mengucap salam dan mengetuk pintu rumah temannya tiga kali, tetapi tidak ada jawaban. Sikap yang tepat adalah …","pulang dan datang di lain waktu tanpa marah","terus mengetuk dengan keras","mengintip lewat jendela","masuk sendiri"],
+["Hadits menyebut cabang iman terendah adalah menyingkirkan gangguan dari jalan. Contoh penerapannya adalah …","memungut paku atau sampah di jalan agar tidak mencelakai orang","membiarkannya karena bukan urusan sendiri","menyuruh orang lain saja","membuang sampah sembarangan"],
+["Nabi Musa memohon agar Allah mengutus Harun sebagai pendamping dakwah. Pelajaran dakwahnya adalah …","dakwah dilakukan dengan bekerja sama dan saling melengkapi kelebihan","dakwah cukup dilakukan sendirian","pendamping tidak diperlukan","Harun menggantikan Musa sepenuhnya"],
+["Raja Najasyi di Habasyah melindungi kaum muslimin setelah mendengar bacaan surah Maryam dari Ja‘far bin Abi Thalib. Pelajaran yang dapat dipetik adalah …","kebenaran yang disampaikan dengan santun dan jelas dapat menyentuh hati, bahkan pemimpin yang berbeda agama","raja melindungi karena mendapat imbalan","Quraisy diterima raja","dakwah harus dengan kekerasan"],
+["Abdurrahman bin Auf (Muhajirin) dipersaudarakan dengan Sa‘ad bin Rabi‘ (Anshar). Sa‘ad menawarkan separuh hartanya, tetapi Abdurrahman meminta ditunjukkan pasar. Teladan dari keduanya adalah …","Anshar yang dermawan dan Muhajirin yang mandiri serta tidak menggantungkan diri","Anshar pelit dan Muhajirin manja","keduanya menimbun harta","Muhajirin menerima semuanya tanpa usaha"],
+["Abu Bakar membeli dan memerdekakan Bilal bin Rabah yang disiksa karena imannya. Sikap ini menunjukkan …","kedermawanan dan kepedulian membela orang yang tertindas","keinginan menambah budak","persaingan dengan Quraisy","kemarahan kepada majikan"],
+["Nama pengajian Sopo Tresno yang dirintis Nyai Walidah berasal dari bahasa Jawa yang berarti …","siapa yang cinta (cinta kasih)","siapa yang kuat","siapa yang kaya","siapa yang pandai"]
+];
+const P11=[
+["Kata sirājan wahhājā pada QS. An-Naba’: 13 berarti …","pelita yang bersinar terang (matahari)","bulan yang purnama","bintang jatuh","kilat di malam hari"],
+["Kata al-ḥamdu pada QS. Al-Fatihah: 2 mencakup pujian kepada Allah …","atas kesempurnaan sifat-Nya dan atas segala nikmat-Nya","hanya atas nikmat harta","hanya atas kemenangan","hanya saat mendapat musibah"],
+["Terjemahan kalimat الطُّلَّابُ يَدْرُسُونَ فِي الْمَكْتَبَةِ وَالْمُدَرِّسُ يَكْتُبُ عَلَى السَّبُّورَةِ adalah …","Para siswa belajar di perpustakaan dan guru menulis di papan tulis","Para siswa menulis di papan tulis dan guru belajar di perpustakaan","Para siswa belajar di kelas dan guru membaca di perpustakaan","Guru belajar di perpustakaan dan siswa menulis di buku"],
+["Lanjutan ayat وَلَقَدْ زَيَّنَّا السَّمَاءَ الدُّنْيَا بِمَصَابِيحَ (QS. Al-Mulk: 5) adalah …","وَجَعَلْنَاهَا رُجُومًا لِلشَّيَاطِينِ","وَأَعْتَدْنَا لَهُمْ عَذَابَ السَّعِيرِ","وَلِلَّذِينَ كَفَرُوا بِرَبِّهِمْ عَذَابُ جَهَنَّمَ","إِذَا أُلْقُوا فِيهَا سَمِعُوا لَهَا شَهِيقًا"],
+["Susunan yang benar dari kata acak خُلِقَ – مِمَّ – الْإِنْسَانُ – فَلْيَنْظُرِ (QS. At-Thariq: 5) adalah …","فَلْيَنْظُرِ الْإِنْسَانُ مِمَّ خُلِقَ","فَلْيَنْظُرِ مِمَّ الْإِنْسَانُ خُلِقَ","الْإِنْسَانُ فَلْيَنْظُرِ مِمَّ خُلِقَ","فَلْيَنْظُرِ الْإِنْسَانُ خُلِقَ مِمَّ"],
+["Alif lam pada kata النَّعِيمِ dalam عَنِ النَّعِيمِ (QS. At-Takatsur: 8) dibaca …","idgham syamsiyah (lam dilebur ke nun)","izhar qamariyah","ikhfa’ haqiqi","iqlab"],
+["QS. Al-A‘la: 6, “Sanuqri’uka falā tansā”, menunjukkan bahwa menghafal Al-Qur’an …","adalah karunia Allah yang tetap diiringi usaha dan doa","tidak memerlukan usaha","hanya untuk nabi sehingga tidak perlu dicontoh","tidak berkaitan dengan doa"],
+["QS. At-Taubah: 60 ditutup “wallāhu ‘alīmun ḥakīm”. Pesan yang paling tepat adalah …","ketentuan pembagian zakat berasal dari Allah Yang Maha Mengetahui dan Maha Bijaksana sehingga harus ditaati","pembagian zakat boleh diubah sesuai selera","hikmah zakat tidak perlu dipelajari","zakat hanya urusan pemerintah"],
+["QS. An-Naba’: 9–11 menyebut tidur untuk istirahat, malam sebagai pakaian, dan siang untuk mencari penghidupan. Pola hidup yang paling selaras adalah …","tidur cukup di malam hari dan bekerja atau belajar di siang hari","begadang setiap malam lalu tidur di siang hari","tidur sepanjang hari","bekerja sepanjang malam tanpa istirahat"],
+["QS. Al-Buruj: 8 menyebut kaum beriman disiksa hanya karena beriman kepada Allah Yang Mahaperkasa lagi Maha Terpuji. Keteladanan bagi kita adalah …","teguh mempertahankan iman meskipun menghadapi ancaman dan penindasan","meninggalkan iman demi keselamatan","membalas dengan kekerasan yang sama","menyembunyikan iman selamanya"],
+["Lanjutan hadits الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ … وَيَدِهِ adalah …","لِسَانِهِ","عَيْنِهِ","أُذُنِهِ","قَلْبِهِ"],
+["Hadits kebersihan juga menyebut “walḥamdulillāhi tamla’ul mīzān”. Artinya …","ucapan alhamdulillah memenuhi timbangan amal","alhamdulillah menghapus semua dosa","alhamdulillah menggantikan shalat","alhamdulillah hanya diucapkan saat selamat"],
+["Hadits yang menganjurkan menyebarkan salam di antara sesama muslim bertujuan menumbuhkan …","kasih sayang dan persaudaraan","persaingan","jarak antar orang","kesombongan"],
+["Hadits tentang menutupi aib seorang muslim berpesan agar kita …","tidak menyebarkan aib saudaranya, tetapi menasihatinya dengan baik secara pribadi","menyebarkan aib agar jera","membicarakan aib di grup","membiarkan aib tanpa nasihat"],
+["Menurut hadits, orang yang shalat Isya berjamaah seperti shalat …, sedangkan yang shalat Subuh berjamaah seperti shalat …","separuh malam; semalam penuh","semalam penuh; separuh malam","sepertiga malam; seperempat malam","seperempat malam; separuh malam"],
+["Seorang kepala desa menyadari bahwa hanya Allah Al-Malik (Maha Merajai). Sikap yang tepat adalah …","menyadari kekuasaan manusia terbatas sehingga tidak sombong dengan jabatan","jabatan membolehkan sewenang-wenang","kekuasaan manusia tidak terbatas","pemimpin tidak perlu menaati aturan"],
+["Al-Qur’an disebut musaddiq (membenarkan) dan muhaimin (penjaga atau penguji) terhadap kitab sebelumnya (QS. Al-Maidah: 48). Artinya Al-Qur’an …","membenarkan ajaran pokok kitab sebelumnya dan menjadi tolok ukur kebenarannya","menghapus semua ajaran dasar kitab terdahulu","tidak berkaitan dengan kitab sebelumnya","hanya tambahan tanpa wewenang"],
+["Tiga pertanyaan Munkar dan Nakir di alam kubur adalah tentang …","Tuhan, agama, dan nabi","harta, jabatan, dan umur","keluarga, tetangga, dan teman","makanan, pakaian, dan tempat tinggal"],
+["Urutan rukun iman: Allah, malaikat, kitab, rasul, hari akhir, qada dan qadar. Rukun iman keempat dan keenam berturut-turut adalah …","iman kepada rasul dan iman kepada qada dan qadar","iman kepada kitab dan iman kepada hari akhir","iman kepada malaikat dan iman kepada rasul","iman kepada rasul dan iman kepada hari akhir"],
+["Tiga tanda munafik dalam hadits adalah …","berdusta saat berbicara, mengingkari janji, dan berkhianat saat dipercaya","berbicara sopan, menepati janji, dan menjaga amanah","rajin shalat, puasa, dan zakat","suka bersedekah, ramah, dan murah senyum"],
+["Hadits menyebut orang yang tidak berterima kasih kepada manusia belum bersyukur kepada Allah. Penerapannya adalah …","mengucapkan terima kasih kepada orang yang membantu sambil bersyukur kepada Allah","tidak perlu berterima kasih karena semua dari Allah","berterima kasih hanya kepada Allah","menunggu dipuji lebih dulu"],
+["Hadits “Innamash-shabru ‘indash-shadmatil ūlā” mengajarkan bahwa …","sabar paling diuji dan paling bernilai saat musibah baru menimpa","sabar baru perlu setelah lama","sabar hanya untuk musibah kecil","sabar berarti tidak boleh menangis sama sekali"],
+["Ketua kelompok menerima iuran tugas, mencatat pemasukan dan pengeluaran, lalu melaporkannya kepada anggota. Nilai akhlak yang tampak adalah …","amanah dan jujur (transparan)","riya’ dan ujub","tamak dan boros","kikir dan iri"],
+["Pak Ali membakar sampah di halaman sehingga asapnya masuk ke rumah tetangga. Sesuai hadits tentang tetangga yang aman dari gangguan, sikap yang tepat adalah …","menghentikan pembakaran di dekat rumah, meminta maaf, dan mencari cara lain","tetap membakar karena halaman sendiri","menyalahkan tetangga yang protes","membakar malam hari agar tidak ketahuan"],
+["Warga membuang limbah ke sungai sehingga ikan mati. Sikap yang sesuai rahmatan lil ‘alamin adalah …","mengelola limbah dengan benar agar tidak merusak ciptaan Allah dan merugikan orang lain","tidak perlu karena sungai mengalir","membuang saat malam","membuang sedikit setiap hari"],
+["Ketika Nabi Ibrahim dilemparkan ke api, Allah berfirman agar api menjadi dingin dan keselamatan baginya. Pelajaran tauhid utamanya adalah …","perlindungan hanya datang dari Allah bagi orang yang teguh bertauhid, dan api pun tunduk pada perintah-Nya","api memiliki kekuatan sendiri","manusia dapat menolak perintah Allah","mukjizat tidak berkaitan dengan tauhid"],
+["Ketika dilempari batu di Thaif, Rasulullah saw. menolak tawaran malaikat untuk menimpakan dua gunung kepada mereka dan berharap keturunan mereka kelak menyembah Allah. Sikap ini menunjukkan …","kasih sayang dan harapan dakwah yang besar walau disakiti","ketakutan kepada penduduk Thaif","dendam yang ditahan","kelemahan strategi"],
+["Masjid yang pertama kali dibangun Rasulullah saw. ketika tiba di dekat Madinah adalah …","Masjid Quba","Masjid Nabawi","Masjidil Aqsha","Masjidil Haram"],
+["Setelah wafatnya Rasulullah saw., sebagian suku menolak membayar zakat. Abu Bakar tegas bahwa zakat tidak boleh dipisahkan dari shalat. Sikap ini menunjukkan …","keteguhan menjaga syariat dan persatuan umat","kekerasan tanpa dasar","kelemahan menghadapi tekanan","kecintaan pada harta negara"],
+["Nama “Muhammadiyah” bermakna …","pengikut Nabi Muhammad saw.","kelompok keturunan Nabi","perkumpulan pedagang","pasukan perang"]
+];
+const T=["Pernyataan benar, alasan benar, dan keduanya berhubungan sebab-akibat","Pernyataan benar, alasan benar, tetapi keduanya tidak berhubungan sebab-akibat","Pernyataan benar, alasan salah","Pernyataan salah, alasan benar"];
+const A=(s,k)=>[s,T[k],...T.filter((_,i)=>i!==k)];
+const P12=[
+A("Pernyataan: Kata dzarrah pada QS. Az-Zalzalah: 7–8 menunjukkan ukuran yang sangat kecil. Alasan: Oleh karena itu hanya amal yang besar yang akan diperlihatkan balasannya. Hubungan pernyataan dan alasan yang tepat adalah …",2),
+A("Pernyataan: Ramadhan dijuluki Syahrul Qur’an. Alasan: Pada bulan Ramadhan Al-Qur’an mulai diturunkan. Hubungan pernyataan dan alasan yang tepat adalah …",0),
+["Pada QS. Al-A‘la: 3, “wal ladzī qaddara fahadā”, berarti Allah …","menentukan kadar (ukuran) lalu memberi petunjuk","menciptakan lalu menyempurnakan","mematikan lalu menghidupkan","memberi rezeki lalu mengampuni"],
+["Susunan yang benar dari kata acak النَّاسِ – صُدُورِ – فِي – يُوَسْوِسُ – الَّذِي (QS. An-Nas: 5) adalah …","الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ","الَّذِي فِي يُوَسْوِسُ صُدُورِ النَّاسِ","يُوَسْوِسُ الَّذِي فِي صُدُورِ النَّاسِ","الَّذِي يُوَسْوِسُ صُدُورِ فِي النَّاسِ"],
+A("Pernyataan: Tanwin yang bertemu huruf و (misalnya عَمَلًا وَهُوَ) dibaca idgham bighunnah. Alasan: Huruf و termasuk huruf idgham bighunnah (ي ن م و). Hubungan pernyataan dan alasan yang tepat adalah …",0),
+["Surah dengan jumlah ayat paling sedikit di antara berikut adalah …","Al-‘Asr (3 ayat)","Az-Zalzalah (8 ayat)","At-Thariq (17 ayat)","Al-A‘la (19 ayat)"],
+A("Pernyataan: QS. Al-‘Asr mengajarkan pentingnya waktu. Alasan: Surah Al-‘Asr terdiri atas tiga ayat. Hubungan pernyataan dan alasan yang tepat adalah …",1),
+A("Pernyataan: Menurut QS. At-Taubah: 60, zakat boleh dibagikan kepada siapa saja yang meminta. Alasan: Ayat itu menyebut delapan golongan penerima zakat. Hubungan pernyataan dan alasan yang tepat adalah …",3),
+A("Pernyataan: QS. Al-Mulk: 15 menganjurkan manusia mencari rezeki. Alasan: Rezeki hanya datang kepada orang yang berdiam diri. Hubungan pernyataan dan alasan yang tepat adalah …",2),
+["Sebuah kampung membangun perpustakaan bersama. Hal ini mendukung pesan QS. Al-Mujadilah: 11 karena …","Allah mengangkat derajat orang beriman dan berilmu sehingga budaya ilmu perlu dibangun","ilmu sudah cukup didapat dari sekolah saja","perpustakaan hanya untuk anak-anak","hanya pemerintah yang boleh membangunnya"],
+A("Pernyataan: Hadits “Innamal a‘mālu binniyāt” mengajarkan amal dinilai dari niatnya. Alasan: Dua orang dengan amal yang sama dapat memperoleh pahala berbeda. Hubungan pernyataan dan alasan yang tepat adalah …",0),
+A("Pernyataan: Menuntut ilmu hukumnya sunnah bagi setiap muslim. Alasan: Hadits menyebut “thalabul ‘ilmi farīdhatun ‘alā kulli muslim”. Hubungan pernyataan dan alasan yang tepat adalah …",3),
+["Lanjutan hadits الْمُؤْمِنُ لِلْمُؤْمِنِ كَالْبُنْيَانِ يَشُدُّ بَعْضُهُ … adalah …","بَعْضًا","أَحَدًا","كَثِيرًا","عَلَيْهِ"],
+A("Pernyataan: Prasangka buruk (zhann) dibolehkan jika banyak orang membicarakannya. Alasan: Hadits menyebut prasangka sebagai perkataan yang paling dusta. Hubungan pernyataan dan alasan yang tepat adalah …",3),
+A("Pernyataan: Shalat berjamaah lebih utama 27 derajat daripada shalat sendirian. Alasan: Shalat sendirian tidak sah. Hubungan pernyataan dan alasan yang tepat adalah …",2),
+A("Pernyataan: Ar-Rahman berarti Maha Pengasih kepada seluruh makhluk di dunia. Alasan: Ayat ketiga Al-Fatihah menyebut Ar-Rahman Ar-Rahim. Hubungan pernyataan dan alasan yang tepat adalah …",1),
+A("Pernyataan: Kitab Taurat diturunkan kepada Nabi Musa. Alasan: Nabi Musa termasuk Ulul Azmi. Hubungan pernyataan dan alasan yang tepat adalah …",1),
+A("Pernyataan: Yaumul Ba’ats terjadi sebelum Yaumul Hisab. Alasan: Manusia dibangkitkan dan dikumpulkan lebih dahulu sebelum amalnya dihisab. Hubungan pernyataan dan alasan yang tepat adalah …",0),
+A("Pernyataan: Iman kepada qada dan qadar tidak menghapus kewajiban berikhtiar. Alasan: Manusia dimintai pertanggungjawaban atas pilihan amalnya. Hubungan pernyataan dan alasan yang tepat adalah …",0),
+A("Pernyataan: Menyembelih hewan untuk penunggu laut termasuk syirik besar. Alasan: Penyembelihan boleh ditujukan kepada siapa pun. Hubungan pernyataan dan alasan yang tepat adalah …",2),
+["Hadits “Qul āmantu billāhi tsummastaqim” berarti …","Katakanlah, ‘Aku beriman kepada Allah’, lalu istiqamahlah","Katakanlah, ‘Aku beriman’, lalu beristirahatlah","Berimanlah kepada Allah setelah istiqamah","Jangan berkata apa pun kecuali beriman"],
+A("Pernyataan: Menyebarkan berita tanpa memeriksa kebenarannya dilarang. Alasan: Perbuatan itu dapat menimbulkan fitnah dan penyesalan (QS. Al-Hujurat: 6). Hubungan pernyataan dan alasan yang tepat adalah …",0),
+A("Pernyataan: Ghibah adalah menyebut keburukan orang lain yang memang ada padanya. Alasan: Jika keburukan itu tidak ada padanya, perbuatan itu bukan dosa. Hubungan pernyataan dan alasan yang tepat adalah …",2),
+["Hadits melarang buang air kecil di air yang tergenang. Hikmah dari sisi kesehatan dan lingkungan adalah …","mencegah pencemaran sumber air dan penyebaran penyakit","agar air terasa dingin","karena air akan segera habis","agar air tidak bergerak"],
+["Hadits menyebut kejujuran membawa kepada kebaikan dan kebaikan membawa ke surga, sedangkan dusta membawa kepada …","kejahatan dan kejahatan membawa ke neraka","kesenangan dan kesenangan membawa ke surga","kemudahan yang bersifat sementara","kekayaan dan kekuasaan"],
+A("Pernyataan: Nabi Ibrahim dikenal sebagai teladan ketaatan. Alasan: Nabi Ibrahim termasuk Ulul Azmi. Hubungan pernyataan dan alasan yang tepat adalah …",1),
+A("Pernyataan: Isra’ Mi‘raj terjadi setelah hijrah ke Madinah. Alasan: Perintah shalat lima waktu diterima pada peristiwa itu. Hubungan pernyataan dan alasan yang tepat adalah …",3),
+A("Pernyataan: Piagam Madinah mengatur hubungan warga Madinah yang berbeda suku dan agama. Alasan: Rasulullah saw. ingin membangun persatuan dan kedamaian di Madinah. Hubungan pernyataan dan alasan yang tepat adalah …",0),
+["Julukan Abu Bakar, Umar, dan Utsman berturut-turut adalah …","Ash-Shiddiq, Al-Faruq, Dzun Nurain","Al-Faruq, Ash-Shiddiq, Dzun Nurain","Ash-Shiddiq, Dzun Nurain, Al-Faruq","Dzun Nurain, Al-Faruq, Ash-Shiddiq"],
+A("Pernyataan: Nyai Walidah adalah ketua pertama ‘Aisyiyah. Alasan: Nyai Walidah merintis pengajian Sopo Tresno. Hubungan pernyataan dan alasan yang tepat adalah …",3)
+];
+const P13=[
+["Arti “Rabbil ‘ālamīn” pada QS. Al-Fatihah: 2 adalah …","Tuhan seluruh alam","Raja hari pembalasan","Pemberi petunjuk jalan lurus","Yang Maha Pengampun"],
+["Kata yaumaidzin pada QS. Az-Zalzalah: 4 berarti …","pada hari itu","pada malam itu","sejak dahulu","setelah itu"],
+["Terjemahan الْوَلَدُ فِي الْحَدِيقَةِ وَالْبِنْتُ فِي الْمَطْبَخِ adalah …","Anak laki-laki di taman dan anak perempuan di dapur","Anak laki-laki di dapur dan anak perempuan di taman","Anak perempuan di taman dan anak laki-laki di kamar","Anak laki-laki di kamar dan anak perempuan di dapur"],
+["Lanjutan ayat ذَلِكَ الْفَوْزُ الْكَبِيرُ (QS. Al-Buruj: 11) adalah …","إِنَّ بَطْشَ رَبِّكَ لَشَدِيدٌ","إِنَّهُ هُوَ يُبْدِئُ وَيُعِيدُ","وَهُوَ الْغَفُورُ الْوَدُودُ","ذُو الْعَرْشِ الْمَجِيدُ"],
+["Urutan surah yang benar menurut nomor mushaf dari yang paling awal adalah …","At-Thariq, Al-A‘la, Az-Zalzalah, At-Takatsur","Al-A‘la, At-Thariq, Az-Zalzalah, At-Takatsur","At-Thariq, Az-Zalzalah, Al-A‘la, At-Takatsur","At-Takatsur, Az-Zalzalah, Al-A‘la, At-Thariq"],
+["Jika berhenti pada kata قَدِيرٌ (QS. Al-Mulk: 1), tanwin dhammah dibaca …","sukun (ra mati) tanpa tanwin","tetap -un","menjadi -an","menjadi -in"],
+["QS. Al-Baqarah: 185 diakhiri “wa la‘allakum tasykurūn”. Tujuan yang disebut ayat itu adalah agar kamu …","bersyukur","kuat berperang","menjadi kaya","menjadi terkenal"],
+["QS. Al-‘Asr: 3, “wa tawāshau bish-shabr”, menekankan pentingnya saling mengingatkan untuk …","bersabar dalam ketaatan dan menghadapi ujian","mengejar harta","menang berdebat","menjauhi teman"],
+["Siswa merantau menuntut ilmu dan mencari rezeki halal. Sikap ini sejalan dengan QS. Al-Mulk: 15 karena …","ayat itu mengajak berjalan di muka bumi untuk mencari rezeki","ayat itu melarang meninggalkan kampung","ayat itu hanya untuk pedagang","ayat itu menyuruh bergantung pada orang tua"],
+["QS. Al-A‘la: 14 menyebut beruntung orang yang menyucikan diri. Contoh menyucikan diri secara akhlak adalah …","menjauhi dusta dan dengki","menambah koleksi pakaian","menghindari semua orang","membersihkan rumah saja"],
+["Lanjutan hadits طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ … adalah …","مُسْلِمٍ","مُعَلِّمٍ","طَالِبٍ","غَنِيِّ"],
+["Hadits “Man lā yarham lā yurham” berarti …","orang yang tidak menyayangi tidak akan disayangi","orang rajin akan disayangi","orang kaya selalu disayangi","orang yang diam tidak disayangi"],
+["Menurut hadits, tetangga terbaik adalah yang …","paling baik kepada tetangganya","paling kaya","paling dekat rumahnya","paling banyak temannya"],
+["Menurut hadits “Al-ḥayā’u minal īmān”, malu yang terpuji adalah malu untuk …","berbuat maksiat atau hal tercela","bertanya tentang ilmu","meminta tolong saat sulit","mengakui kesalahan"],
+["Menurut hadits, dua nikmat yang sering dilalaikan manusia adalah …","sehat dan waktu luang","harta dan jabatan","ilmu dan umur panjang","teman dan keluarga"],
+["Al-Quddus dan Ar-Razzaq berturut-turut berarti …","Maha Suci; Maha Pemberi Rezeki","Maha Merajai; Maha Pengampun","Maha Kuat; Maha Pemberi Karunia","Maha Pengasih; Maha Penyayang"],
+["Al-Qur’an diturunkan secara bertahap selama sekitar …","23 tahun","10 tahun","40 tahun","1 tahun"],
+["Kiamat sughra (kiamat kecil) contohnya adalah …","kematian seseorang","tiupan sangkakala pertama","bangkitnya manusia dari kubur","hisab amal"],
+["Sikap beriman kepada qada dan qadar ketika meraih prestasi adalah …","bersyukur dan tidak sombong","merasa paling hebat","berhenti berusaha","menyalahkan orang lain"],
+["Percaya bahwa angka tertentu membawa sial termasuk …","takhayul","ikhlas","tawakal","ittiba’"],
+["Bersedekah secara diam-diam lebih menjaga …","keikhlasan dari riya’","kekayaan dari berkurang","nama baik dari fitnah","waktu dari terbuang"],
+["Berdoa sebelum belajar sekaligus belajar dengan giat merupakan perpaduan …","doa dan ikhtiar (tawakal)","riya’ dan tamak","syirik dan khurafat","pasrah dan malas"],
+["Sikap disiplin yang paling tepat bagi pelajar adalah …","menaati jadwal belajar dan ibadah secara konsisten","belajar hanya saat ujian","menunda tugas sampai batas akhir","mengikuti suasana hati"],
+["Mengucapkan salam hukumnya …, sedangkan menjawabnya hukumnya …","sunnah; wajib","wajib; sunnah","mubah; makruh","sunnah; sunnah"],
+["Pohon yang kita tanam lalu buahnya dimakan burung dan manusia bernilai …","sedekah","dosa","sia-sia","kewajiban pemerintah"],
+["Nabi Nuh as. berdakwah dalam waktu yang sangat panjang, sekitar …","950 tahun","40 tahun","120 tahun","3 tahun"],
+["Pasukan bergajah yang hendak menghancurkan Ka’bah dipimpin oleh …","Abrahah","Abu Jahal","Abu Lahab","Fir’aun"],
+["Strategi menggali parit pada Perang Khandaq diusulkan oleh …","Salman Al-Farisi","Umar bin Khattab","Khalid bin Walid","Ali bin Abi Thalib"],
+["Ali bin Abi Thalib menjadi menantu Rasulullah saw. karena menikah dengan …","Fatimah az-Zahra","Aisyah","Zainab","Ummu Kultsum"],
+["K.H. Ahmad Dahlan lahir di …","Kauman, Yogyakarta","Surakarta","Surabaya","Jakarta"]
+];
+const P14=[
+["Pasangan kata dan artinya yang SALAH adalah …","asytātan: bersatu padu","autād: pasak","mihād: hamparan","dzarrah: benda sangat kecil"],
+["Pernyataan tentang QS. Al-A‘la yang SALAH adalah …","diturunkan di Madinah","berjumlah 19 ayat","surah ke-87","dimulai dengan perintah bertasbih"],
+["Kata berikut yang BUKAN kata kerja adalah …","الْمَكْتَبَةُ","يَقْرَأُ","يَكْتُبُ","يَذْهَبُ"],
+["Pasangan ayat dan lanjutannya yang SALAH adalah …","Sabbihisma rabbikal a‘lā → wal ladzī qaddara fahadā","Qul huwallāhu aḥad → Allāhush-shamad","Idzā zulzilatil ardhu zilzālahā → wa akhrajatil ardhu atsqālahā","Alhākumut takātsur → ḥattā zurtumul maqābir"],
+["Pernyataan tentang urutan surah dalam mushaf yang SALAH adalah …","At-Takatsur (102) sebelum Az-Zalzalah (99)","Al-Mulk (67) sebelum An-Naba’ (78)","An-Naba’ (78) sebelum Al-A‘la (87)","Al-A‘la (87) sebelum Az-Zalzalah (99)"],
+["Huruf berikut yang BUKAN huruf qalqalah adalah …","س","ب","ج","د"],
+["Pesan QS. Al-‘Asr yang SALAH adalah …","kekayaan menjamin keselamatan dari kerugian","iman dan amal saleh menyelamatkan","saling menasihati dalam kebenaran","saling menasihati dalam kesabaran"],
+["Yang BUKAN golongan penerima zakat menurut QS. At-Taubah: 60 adalah …","orang kaya yang dermawan","fakir","gharimin","ibnus sabil"],
+["Pesan QS. Az-Zalzalah yang SALAH adalah …","amal kecil tidak diperhitungkan","amal kecil pun diperlihatkan","amal baik dan buruk dibalas","bumi menceritakan kabarnya"],
+["Adab dalam majelis ilmu yang BUKAN sesuai QS. Al-Mujadilah: 11 adalah …","berdesakan agar mendapat tempat terdepan","berlapang-lapang dalam majelis","mendengarkan dengan baik","menghormati guru"],
+["Pasangan hadits dan pesannya yang SALAH adalah …","Ittaqillāha haitsumā kunta: bertakwa hanya di masjid","Ath-thuhūru syathrul īmān: kebersihan bagian dari iman","Innamal a‘mālu binniyāt: amal dinilai dari niat","Thalabul ‘ilmi farīdhah: menuntut ilmu itu wajib"],
+["Perilaku yang BUKAN tanda iman menurut hadits “Man kāna yu’minu billāhi wal yaumil ākhir” adalah …","menyakiti tetangga","berkata baik atau diam","memuliakan tamu","memuliakan tetangga"],
+["Yang BUKAN termasuk hak muslim atas muslim lainnya menurut hadits adalah …","menyebarkan aibnya","menjenguk saat sakit","menjawab salam","menjawab bersin"],
+["Pernyataan tentang shalat berjamaah yang SALAH adalah …","keutamaan 27 derajat hanya bagi imam","lebih utama 27 derajat daripada sendirian","menumbuhkan persatuan","melatih disiplin"],
+["Yang BUKAN contoh toleransi sesuai “al-hanīfiyyatus samhah” adalah …","memaksa teman ikut beribadah","menghormati perbedaan pendapat","memudahkan, bukan mempersulit","bergaul baik dengan tetangga berbeda agama"],
+["Pasangan Asmaul Husna dan artinya yang SALAH adalah …","Al-Qawiyy: Maha Pengasih","Al-Ghaffar: Maha Pengampun","Ar-Razzaq: Maha Pemberi Rezeki","Al-Malik: Maha Merajai"],
+["Nabi berikut yang BUKAN termasuk Ulul Azmi adalah …","Nabi Yunus","Nabi Nuh","Nabi Ibrahim","Nabi Isa"],
+["Pernyataan tentang hari akhir yang SALAH adalah …","Yaumul Hisab terjadi sebelum Yaumul Ba’ats","Yaumul Ba’ats adalah hari kebangkitan","Yaumul Mahsyar adalah hari dikumpulkannya manusia","alam barzakh dimulai sejak kematian"],
+["Yang BUKAN termasuk rukun iman adalah …","iman kepada jin","iman kepada qada dan qadar","iman kepada hari akhir","iman kepada malaikat"],
+["Perbuatan yang BUKAN syirik adalah …","berdoa kepada Allah di sepertiga malam","meminta pertolongan kepada pohon keramat","bersumpah dengan nama selain Allah","menyembelih untuk jin"],
+["Yang BUKAN contoh ikhlas adalah …","beramal agar dipuji","menolong tanpa pamrih","bersedekah diam-diam","belajar karena mencari ridha Allah"],
+["Yang BUKAN bentuk syukur adalah …","memakai nikmat untuk maksiat","mengucap hamdalah","berbagi dengan sesama","memakai nikmat untuk kebaikan"],
+["Yang BUKAN ciri orang jujur adalah …","menyontek saat ujian","mengakui kesalahan","menepati janji","melapor kelebihan kembalian"],
+["Yang BUKAN adab bertetangga adalah …","membuang sampah ke halaman tetangga","berbagi makanan","menjenguk saat sakit","menjaga suara agar tidak mengganggu"],
+["Yang BUKAN sikap rahmatan lil ‘alamin terhadap hewan adalah …","membebani hewan melebihi kemampuannya","memberi makan dan minum","menyediakan kandang layak","mengobati hewan sakit"],
+["Pernyataan tentang Nabi Ibrahim dan Nabi Musa yang SALAH adalah …","Nabi Musa diutus kepada Namrud","Nabi Ibrahim dibakar oleh Namrud","Ismail putra Ibrahim dari Siti Hajar","Nabi Musa menghadapi Fir’aun"],
+["Pernyataan tentang sirah Makkah yang SALAH adalah …","Rasulullah saw. lahir di Madinah","wahyu pertama turun di Gua Hira","Rasulullah saw. lahir pada Tahun Gajah","Isra’ Mi‘raj terjadi sebelum hijrah"],
+["Pernyataan tentang periode Madinah yang SALAH adalah …","Fathu Makkah terjadi sebelum hijrah","penduduk Madinah disebut Anshar","Piagam Madinah dibuat di Madinah","hijrah dari Makkah ke Madinah (Yatsrib)"],
+["Pernyataan tentang Khulafaur Rasyidin yang SALAH adalah …","Ali bin Abi Thalib khalifah ketiga","Abu Bakar khalifah pertama","Umar khalifah kedua","Utsman khalifah ketiga"],
+["Pernyataan tentang Muhammadiyah dan ‘Aisyiyah yang SALAH adalah …","‘Aisyiyah didirikan pada 1945","K.H. Ahmad Dahlan mendirikan Muhammadiyah","Muhammadiyah berdiri di Yogyakarta","Nyai Walidah merintis pengajian Sopo Tresno"]
+];
+const P15=[
+["Dina membaca QS. An-Naba’: 12, “wa banainā fauqakum sab‘an syidādā”. Kata syidād berarti …","kokoh","lemah","tipis","gelap"],
+["Pada QS. An-Naba’: 14, kata mu‘shirāt (“minal mu‘shirāti mā’an tsajjājā”) berarti …","awan yang mengandung hujan","angin kencang","petir","kabut"],
+["Terjemahan تَذْهَبُ الْبِنْتُ إِلَى الْمَسْجِدِ مَعَ أَبِيهَا adalah …","Anak perempuan pergi ke masjid bersama ayahnya","Anak perempuan pergi ke masjid bersama ibunya","Anak laki-laki pergi ke masjid bersama ayahnya","Anak perempuan pulang dari masjid bersama ayahnya"],
+["Lanjutan ayat سَنُقْرِئُكَ فَلَا تَنْسَى (QS. Al-A‘la: 6) adalah …","إِلَّا مَا شَاءَ اللَّهُ","وَنُيَسِّرُكَ لِلْيُسْرَى","فَذَكِّرْ إِنْ نَفَعَتِ الذِّكْرَى","سَيَذَّكَّرُ مَنْ يَخْشَى"],
+["Susunan yang benar dari kata acak شَرًّا – يَرَهُ – ذَرَّةٍ – مِثْقَالَ – يَعْمَلْ – وَمَنْ (QS. Az-Zalzalah: 8) adalah …","وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ","وَمَنْ يَعْمَلْ ذَرَّةٍ مِثْقَالَ شَرًّا يَرَهُ","وَمَنْ مِثْقَالَ يَعْمَلْ ذَرَّةٍ شَرًّا يَرَهُ","وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ يَرَهُ شَرًّا"],
+["Nun sukun pada مِنْ bertemu huruf ش pada شَرِّ (QS. An-Nas: 4). Hukum tajwidnya adalah …","ikhfa’ haqiqi","izhar halqi","idgham bighunnah","iqlab"],
+["Tiga teman memanfaatkan sore: Ali tidur, Budi membantu temannya belajar sambil mengingatkan agar bersabar, Candra bermain. Yang paling mengamalkan QS. Al-‘Asr adalah …","Budi","Ali","Candra","Ali dan Candra"],
+["Pak Budi menerima zakat dari warga, lalu membagikannya kepada teman-teman dekatnya. Menurut QS. At-Taubah: 60, tindakan itu …","tidak tepat karena zakat harus disalurkan kepada delapan golongan yang berhak","tepat karena dilakukan dengan ikhlas","tepat karena berbagi","tidak masalah karena Pak Budi muslim"],
+["Rafi merasa sudah pandai sehingga enggan bertanya. Pesan QS. Al-Mujadilah: 11 yang ia abaikan adalah …","derajat diangkat bagi orang beriman yang terus menuntut ilmu","ilmu cukup dipelajari sekali","orang pandai tidak perlu belajar","derajat ditentukan oleh harta"],
+["Setelah gagal lomba, Aldi tetap rajin berlatih karena ingat QS. Al-Mulk: 2. Pemahaman yang ia pegang adalah …","hidup adalah ujian untuk menilai siapa yang terbaik amalnya, bukan hasil semata","hasil lomba menentukan nilai di sisi Allah","kegagalan adalah tanda dibenci Allah","lomba tidak berkaitan dengan amal"],
+["Tika menjaga kebersihan kelas tanpa disuruh walau tidak ada guru. Hadits yang tercermin adalah …","Ath-thuhūru syathrul īmān","Innamal a‘mālu binniyāt","Thalabul ‘ilmi farīdhah","Ittaqillāha haitsumā kunta"],
+["Ahmad membantu orang tuanya bekerja, tetapi tetap menyisihkan waktu belajar. Sikap itu menunjukkan …","kesadaran bahwa menuntut ilmu kewajiban yang tidak ditinggalkan walau sibuk","belajar boleh ditunda tanpa batas","bekerja lebih utama daripada belajar","belajar hanya untuk mendapat nilai"],
+["Rani mendapat kiriman makanan dari tetangganya yang non-muslim. Sikap yang sesuai akhlak bertetangga adalah …","menerima dengan baik dan membalas dengan kebaikan","menolak karena berbeda agama","menerima lalu menggunjingkannya","membuangnya"],
+["Gilang mengejek dan mendorong temannya saat bermain. Menurut hadits “Al-muslimu man salimal muslimūna …”, perbuatan itu …","mengganggu keselamatan teman sehingga tidak mencerminkan muslim sejati","wajar dalam permainan","dibenarkan jika bercanda","tidak melanggar karena tidak sengaja"],
+["Seorang kakak melarang adiknya bergaul dengan tetangga yang berbeda agama. Menurut prinsip agama yang lurus dan toleran, sikap itu …","kurang tepat, karena Islam mengajarkan bergaul baik sambil menjaga akidah","sudah tepat","wajib diikuti","sesuai ajaran toleransi"],
+["Fira memohon kekuatan menghadapi ujian berat. Nama Allah yang paling sesuai disebut dalam doanya adalah …","Al-Qawiyy (Maha Kuat)","Al-Quddus (Maha Suci)","Al-Malik (Maha Merajai)","Ar-Razzaq (Maha Pemberi Rezeki)"],
+["Kitab yang dikenal berisi doa, zikir, dan pujian kepada Allah adalah …","Zabur","Taurat","Injil","Suhuf Musa"],
+["Seorang anak bertanya, “Mengapa harus bersedekah kalau amal kelak ditimbang?” Jawaban yang tepat adalah …","agar timbangan kebaikan lebih berat dan memperoleh balasan baik di hari hisab","agar dipuji orang","agar tidak perlu shalat","karena amal tidak jadi ditimbang"],
+["Hana iri kepada temannya yang kaya. Pemahaman qadar yang paling menenangkan adalah …","rezeki dibagi Allah sesuai hikmah-Nya sehingga fokus bersyukur dan berusaha, bukan iri","rezeki ditentukan oleh iri hati","rezeki tidak berkaitan dengan Allah","berhenti berusaha karena sudah ditentukan"],
+["Seorang anak mengalungkan jimat agar tidak sakit dan tidak mau berobat. Penilaian yang tepat adalah …","keliru karena menggantungkan keselamatan pada benda dan meninggalkan ikhtiar yang dibenarkan","benar karena memakai benda suci","benar karena menjaga tradisi","tidak masalah asal tidak diceritakan"],
+["Raka dituduh menyontek padahal tidak. Ia tidak membalas, menjelaskan dengan tenang, lalu meminta guru memeriksa. Sikap Raka mencerminkan …","sabar dan jujur dengan menempuh cara yang baik","dendam","pasrah tanpa membela diri","menyerang balik"],
+["Hadits menganjurkan melihat orang yang berada di bawah kita dalam urusan dunia. Tujuannya adalah …","agar tidak meremehkan nikmat Allah dan bersyukur","agar merasa lebih hebat","agar menyalahkan keadaan","agar berhenti berusaha"],
+["Ibu berpesan agar Dika tidak pulang malam, tetapi temannya mengajak menonton. Dika menolak dan menelepon ibunya. Sikap Dika mencerminkan …","menaati orang tua dan berkomunikasi dengan sopan","berbohong demi pertemanan","menyembunyikan rencana","menunda izin"],
+["Seorang siswa membaca kabar libur mendadak di status temannya, lalu bertanya kepada wali kelas sebelum menyebarkannya. Sikap ini disebut …","tabayyun","ghibah","tajassus","taklid"],
+["Sekolah mengadakan Jumat bersih, tetapi Faiz hanya menonton. Pesan yang perlu diingat Faiz adalah …","menjaga kebersihan lingkungan adalah bagian dari iman dan kepedulian","kebersihan hanya tugas petugas","kebersihan tidak berkaitan dengan agama","kerja bakti boleh diwakilkan terus"],
+["Nabi Ibrahim dan Ismail membangun Ka’bah sambil berdoa agar amal mereka diterima Allah. Pelajarannya adalah …","amal baik perlu disertai doa agar diterima Allah","amal tidak perlu doa","doa hanya untuk meminta harta","membangun lebih penting daripada niat"],
+["Bilal disiksa tetapi tetap berkata “Ahad, Ahad”. Sikap ini menunjukkan …","keteguhan tauhid walau disiksa","keras kepala","ketakutan","keinginan terkenal"],
+["Kaum Muhajirin adalah …","orang-orang yang berhijrah dari Makkah ke Madinah","penduduk asli Madinah","pasukan Quraisy","pedagang Habasyah"],
+["Pada masa paceklik, Umar bin Khattab menolak makan enak sampai rakyatnya tercukupi. Sifat kepemimpinannya adalah …","empati dan tanggung jawab kepada rakyat","pelit","mencari pujian","lemah"],
+["Pengajian Sopo Tresno yang dirintis Nyai Walidah bertujuan …","memberi pendidikan agama dan keterampilan kepada perempuan","mencari keuntungan dagang","mengumpulkan pasukan","menolak pendidikan perempuan"]
+];
+const PK=[P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11,P12,P13,P14,P15];
+const $=s=>document.querySelector(s),bid=i=>i<10?0:Math.floor((i-10)/5)+1;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ar=s=>s.replace(/[\u0600-\u06FF][\u0600-\u06FF\s]*[\u0600-\u06FF]/g,m=>`<span class="ar" dir="rtl">${m}</span>`);
+let S={},tm;
+function home(){
+ $("#app").innerHTML=`<div class="hero"><h1>CBT MFQ OMBN 2026</h1><p>Babak Penyisihan jenjang SD/MI</p></div>
+ <div class="card"><h2>Data peserta</h2>
+ <label for="nm">Nama peserta atau tim</label><input id="nm" autocomplete="off">
+ <label for="sc">Asal sekolah</label><input id="sc" autocomplete="off">
+ <label for="pv">Provinsi</label><input id="pv" autocomplete="off"><label for="pk">Paket soal</label><select id="pk"><option value="0">Paket 1</option><option value="1">Paket 2</option><option value="2">Paket 3</option><option value="3">Paket 4 (sulit)</option><option value="4">Paket 5 (sangat sulit)</option><option value="5">Paket 6 (sangat sulit)</option><option value="6">Paket 7 (ekstra sulit)</option><option value="7">Paket 8 (sulit sekali)</option><option value="8">Paket 9 (variasi format, sulit sekali)</option><option value="9">Paket 10 (berbeda, sulit sekali)</option><option value="10">Paket 11 (berbeda lagi, sulit sekali)</option><option value="11">Paket 12 (pernyataan dan alasan, sulit sekali)</option><option value="12">Paket 13 (campuran Arab dan tajwid)</option><option value="13">Paket 14 (soal yang BUKAN, sulit sekali)</option><option value="14">Paket 15 (soal kasus, tersulit)</option></select><p class="err" id="err"></p></div>
+ <div class="card"><h2>Aturan ujian</h2><ul>
+ <li>30 soal pilihan ganda: Al-Qur’an 10, Al-Hadits 5, Aqidah 5, Akhlaq 5, Tarikh 5.</li>
+ <li>Waktu 45 menit. Ujian berakhir otomatis saat waktu habis.</li>
+ <li>Jawaban benar +3, salah +1, tidak dijawab 0. Skor maksimal 90.</li>
+ <li>Jika nilai sama, waktu penyelesaian yang lebih cepat menang.</li>
+ <li>Klik pilihan yang sama sekali lagi untuk membatalkan jawaban.</li></ul>
+ <p class="lg">Latihan berdasarkan kisi-kisi OMBN 2026, bukan soal resmi panitia.</p>
+ <div class="row"><button class="btn gold grow" data-act="start">Mulai ujian</button></div></div>`;
+}
+function start(){
+ const nm=$("#nm").value.trim();
+ if(!nm){$("#err").textContent="Isi nama peserta atau tim terlebih dahulu.";return}
+ S={nm,sc:$("#sc").value.trim(),pv:$("#pv").value.trim(),i:0,t0:Date.now(),left:DUR,pk:+$("#pk").value,it:PK[+$("#pk").value].map(q=>({q:q[0],o:sh(q.slice(1).map((t,i)=>({t,ok:i==0}))),a:-1,f:false}))};
+ clearInterval(tm);tm=setInterval(tick,1000);exam();
+}
+function tick(){
+ S.left=Math.max(0,DUR-Math.floor((Date.now()-S.t0)/1000));
+ const e=$("#tm");if(e){e.textContent=fmt(S.left);e.classList.toggle("lo",S.left<300)}
+ if(S.left==0)finish();
+}
+function exam(){
+ const it=S.it[S.i];
+ $("#app").innerHTML=`<header class="top"><div><b>Soal ${S.i+1}</b> dari 30<span class="chip">${B[bid(S.i)]}</span></div><div id="tm" class="tm${S.left<300?" lo":""}">${fmt(S.left)}</div></header>
+ <section class="card"><p class="q">${ar(it.q)}</p>
+ ${it.o.map((o,k)=>`<button class="opt${it.a==k?" on":""}" data-k="${k}"><i>${"ABCD"[k]}</i><span>${ar(o.t)}</span></button>`).join("")}
+ <div class="row"><button class="btn ghost" data-go="${S.i-1}" ${S.i?"":"disabled"}>Sebelumnya</button>
+ <button class="btn ghost" data-act="flag">${it.f?"Batalkan ragu-ragu":"Ragu-ragu"}</button>
+ ${S.i<29?`<button class="btn grow" data-go="${S.i+1}">Berikutnya</button>`:`<button class="btn gold grow" data-act="fin">Akhiri ujian</button>`}</div></section>
+ <section class="card"><b>Daftar soal</b><div class="nav">${S.it.map((x,i)=>`<button class="${x.f?"f":x.a>=0?"d":""}${i==S.i?" c":""}" data-go="${i}" aria-label="Soal ${i+1}">${i+1}</button>`).join("")}</div>
+ <p class="lg">Hijau sudah dijawab, kuning ragu-ragu, putih belum dijawab.</p>
+ <div class="row"><button class="btn gold" data-act="fin">Akhiri ujian</button></div></section>`;
+}
+function askFin(){
+ const a=S.it.filter(x=>x.a>=0).length,f=S.it.filter(x=>x.f).length;
+ $("#mt").textContent=`Terjawab ${a} dari 30 soal${a<30?`, ${30-a} belum dijawab`:""}${f?`, ${f} ditandai ragu-ragu`:""}. Setelah diakhiri, jawaban tidak bisa diubah.`;
+ $("#modal").hidden=false;
+}
+function finish(){
+ clearInterval(tm);$("#modal").hidden=true;
+ S.used=Math.min(DUR,Math.floor((Date.now()-S.t0)/1000));result();
+}
+function result(){
+ const r=S.it.map((x,i)=>({i,b:bid(i),s:x.a<0?0:x.o[x.a].ok?1:-1}));
+ const ok=r.filter(x=>x.s==1).length,no=r.filter(x=>x.s==-1).length,em=30-ok-no;
+ $("#app").innerHTML=`<div class="hero"><h1>Ujian selesai</h1><p>Paket ${S.pk+1}: ${S.nm}${S.sc?", "+S.sc:""}${S.pv?", "+S.pv:""}</p></div>
+ <div class="card" style="text-align:center"><div class="big">${ok*3+no}</div><div>dari skor maksimal 90</div>
+ <div class="st"><div><b>${ok}</b>benar (+3)</div><div><b>${no}</b>salah (+1)</div><div><b>${em}</b>kosong (0)</div></div>
+ <p>Waktu pengerjaan <b>${fmt(S.used)}</b> dari 45:00</p></div>
+ <div class="card"><h2>Benar per bidang</h2>${B.map((n,b)=>{const g=r.filter(x=>x.b==b),o=g.filter(x=>x.s==1).length;return `<div class="bar"><span>${n}</span><div><u style="width:${o/g.length*100}%"></u></div><b>${o}/${g.length}</b></div>`}).join("")}</div>
+ <div class="card"><h2>Tinjau jawaban</h2>${S.it.map((x,i)=>{const s=r[i].s,c=s==1?"ok":s?"no":"em",key=x.o.find(o=>o.ok).t;return `<details class="rv ${c}"><summary>Soal ${i+1}: ${s==1?"benar":s?"salah":"tidak dijawab"}</summary><p>${ar(x.q)}</p>${s?`<p>Jawabanmu: ${ar(x.o[x.a].t)}</p>`:""}<p><b>Jawaban benar: ${ar(key)}</b></p></details>`}).join("")}
+ <div class="row"><button class="btn gold grow" data-act="again">Ulangi ujian</button></div></div>`;
+ scrollTo(0,0);
+}
+$("#app").onclick=e=>{
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.k!==undefined){const it=S.it[S.i];it.a=it.a==d.k?-1:+d.k;exam()}
+ else if(d.go!==undefined){S.i=+d.go;exam();scrollTo(0,0)}
+ else if(d.act=="flag"){S.it[S.i].f=!S.it[S.i].f;exam()}
+ else if(d.act=="fin")askFin();
+ else if(d.act=="start")start();
+ else if(d.act=="again"){home();scrollTo(0,0)}
+};
+$("#modal").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.act=="yes")finish();else $("#modal").hidden=true};
+home();
+</script>
+</body>
+</html>
